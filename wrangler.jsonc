@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves the static site in site/ (no server code).
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "digove",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

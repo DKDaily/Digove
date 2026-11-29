@@ -39,12 +39,12 @@ python3 scripts/check_links.py
 
 ## Deploy
 
-Cloudflare Pages is connected to this repository:
+Hosted on Cloudflare Workers (static assets only), connected to this repository through Workers Builds. `wrangler.jsonc` tells Cloudflare to serve the `site/` folder; there is no server code.
 
-- Production branch: `main` (every merge deploys to www.digove.com)
-- Build command: none
-- Build output directory: `site`
-- Every pull request gets its own preview URL on `*.pages.dev`
+- Every push to `main` deploys to www.digove.com
+- Build command: none. Deploy command: `npx wrangler deploy`
+- Other branches get preview builds
+- `site/_headers` and `site/404.html` are honoured by Workers static assets
 
 ## Adding a tool
 
