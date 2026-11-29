@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SentinelOne to Wazuh Rule Converter</title>
+  <link rel="stylesheet" href="../../../../assets/css/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container">
+
+  <div class="input-row single">
+    <input id="ruleNameInput" type="text" placeholder="Enter Rule Name (e.g. Malicious Powershell Execution)">
+  </div>
+
+  <div class="input-row">
+    <div class="mitre-input-container">
+      <label for="mitreIdInput">MITRE Tactic ID(s):</label>
+      <div class="mitre-input-wrapper"> <div id="mitreTags" class="mitre-tags"></div>
+          <input id="mitreIdInput" type="text" placeholder="Add Tactic ID (e.g. T1059)">
+      </div>
+      <div id="savedMitreTagsContainer" class="saved-mitre-tags-container"></div>
+    </div>
+
+  <div class="severity-dropdown-container">
+	<label for="severitySelect">Rule Level:</label>
+	<select id="severitySelect">
+    <option value="0">Level 0: Ignored (No Action)</option>
+    <option value="1">Level 1: Generic Information</option>
+    <option value="2">Level 2: System Low Priority Notification</option>
+    <option value="3" selected>Level 3: Successful/Authorized Events</option>
+    <option value="4">Level 4: System Low Priority Errors</option>
+    <option value="5">Level 5: User-Generated Errors</option>
+    <option value="6">Level 6: Low Relevance Attacks</option>
+    <option value="7">Level 7: Bad Word / Network Noise</option>
+    <option value="8">Level 8: First Time Seen</option>
+    <option value="9">Level 9: Error from Invalid Source</option>
+    <option value="10">Level 10: Multiple User Errors</option>
+    <option value="11">Level 11: Policy Violation / Integrity Check</option>
+    <option value="12">Level 12: High Importance Event</option>
+    <option value="13">Level 13: Unusual Error (High Importance)</option>
+    <option value="14">Level 14: High Importance Security Event</option>
+    <option value="15">Level 15: Critical / Attack Successful</option>
+    </select>
+  </div>
+
+    <div class="rule-id-container">
+      <label for="ruleIdInput">Rule ID:</label>
+      <div class="rule-id-controls">
+        <button id="decreaseRuleId" class="control-button">-</button>
+        <input id="ruleIdInput" type="number" value="100000" min="100000" max="120000">
+        <button id="increaseRuleId" class="control-button">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor">
+    <div class="textarea-wrapper">
+      <textarea id="input" placeholder="Enter SentinelOne rule..."></textarea>
+      <button class="sample-top-right" onclick="loadSampleData()" title="Load Sample"><i class="fas fa-flask"></i></button>
+      <div class="textarea-controls">
+        <button class="textarea-icon delete" onclick="clearInput()" title="Clear"><i class="fas fa-trash-alt"></i></button>
+        <button class="textarea-icon copy" onclick="copyInput()" title="Copy"><i class="fas fa-copy"></i></button>
+      </div>
+    </div>
+
+    <div class="textarea-wrapper">
+      <textarea id="output" readonly placeholder="Converted Wazuh rule will appear here..."></textarea>
+      <div class="textarea-controls">
+        <button class="textarea-icon delete" onclick="clearOutput()" title="Clear"><i class="fas fa-trash-alt"></i></button>
+        <button class="textarea-icon copy" onclick="copyOutput()" title="Copy"><i class="fas fa-copy"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button class="convert-button" onclick="convertQuery()">
+      <span class="button-text">Convert</span>
+      <span class="button-icon"><i class="fas fa-arrow-right"></i></span>
+    </button>
+  </div>
+
+  <div class="history-section">
+    <div class="history-header">
+      <h3>Recent Rules History</h3>
+      <div class="history-header-actions">
+        <button class="download-history-button" onclick="downloadHistoryAsCsv()">
+            Download CSV <i class="fas fa-download"></i>
+        </button>
+        <button class="clear-history-button" onclick="clearHistory()">
+            Clear History <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+    </div>
+    <div class="history-table-container">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Rule Name</th>
+            <th>SentinelOne Rule</th>
+            <th>Wazuh Rule</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          </tbody>
+      </table>
+    </div>
+    </div>
+
+  <div id="popup" class="popup">Copied to clipboard!</div>
+</div>
+
+<script src="sample.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

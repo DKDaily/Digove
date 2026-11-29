@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>S1QL Converter</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="editor">
+      <div class="textarea-wrapper">
+        <textarea id="input" placeholder="Enter Legacy Deep Visibility (S1QL 1.0) query..."></textarea>
+        <button class="textarea-icon sample-top-right" onclick="loadSampleData()" title="Load Sample"><i class="fas fa-flask"></i></button>
+        <div class="textarea-controls">
+          <button class="textarea-icon delete" onclick="clearInput()" title="Clear Input"><i class="fas fa-trash-alt"></i></button>
+          <button class="textarea-icon copy" onclick="copyInput()" title="Copy Input"><i class="fas fa-copy"></i></button>
+        </div>
+      </div>
+
+      <div class="textarea-wrapper">
+        <textarea id="output" readonly placeholder="Converted S1QL 2.0 query will appear here..."></textarea>
+         <div class="textarea-controls">
+            <button class="textarea-icon delete" onclick="clearOutput()" title="Clear Output"><i class="fas fa-trash-alt"></i></button>
+            <button class="textarea-icon copy" onclick="copyOutput()" title="Copy Output"><i class="fas fa-copy"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button class="convert-button" onclick="convertQuery()">
+        <span class="button-text">Convert</span>
+        <span class="button-icon"><i class="fas fa-arrow-right"></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="history-section">
+      <div class="history-header">
+        <h3>Conversion History</h3>
+        <div class="history-header-actions">
+          <button class="download-history-button" onclick="downloadHistoryAsCsv()">
+              Download CSV <i class="fas fa-download"></i>
+          </button>
+          <button class="clear-history-button" onclick="clearHistory()">
+              Clear History <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      </div>
+      <div class="history-table-container">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>S1QL 1.0 Query (Legacy)</th>
+              <th>S1QL 2.0 Query (New)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup"></div>
+  <div class="popup" id="errorPopup">
+    <div class="popup-content">
+      <h3>Missing Field Mappings</h3>
+      <p>The following fields are not defined in <code>fieldMap.js</code>:</p>
+      <div id="missingFields"></div>
+    </div>
+    <div class="popup-buttons">
+      <button onclick="copyMissingFields()">Copy Missing Fields</button>
+      <button onclick="closeErrorPopup()">Close</button>
+    </div>
+  </div>
+
+  <script src="fieldMap.js"></script>
+  <script src="sample.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

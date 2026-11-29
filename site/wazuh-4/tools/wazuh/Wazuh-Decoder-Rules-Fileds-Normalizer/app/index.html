@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wazuh Fields Normalizer</title>
+    <link rel="stylesheet" href="../../../../assets/css/style.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="module">
+            <h3>Select Input Type</h3>
+            <select id="inputType">
+                <option value="decoder">Decoder</option>
+                <option value="rule">Rule</option>
+            </select>
+        </div>
+
+        <div class="module">
+            <div class="input-container">
+                <textarea id="inputXml" placeholder="Paste your decoder/rule XML here..."></textarea>
+                <button id="sampleData" class="sample-btn">Sample Data</button>
+            </div>
+            <button id="extractFields" class="action-btn">Extract Fields</button>
+        </div>
+
+        <div class="module">
+            <div class="field-boxes">
+                <div class="field-box">
+                    <h3>Extracted Fields</h3>
+                    <div id="extractedFields" class="field-list"></div>
+                </div>
+                <div class="field-box">
+                    <h3>Selected Fields</h3>
+                    <div id="selectedFields" class="field-list"></div>
+                </div>
+            </div>
+            <button id="generateOutput" class="action-btn">Generate Normalized Output</button>
+        </div>
+
+        <div class="module">
+            <h3>Normalized Output</h3>
+            <pre id="outputXml"><span class="placeholder-text">Normalized XML will appear here...</span></pre>
+        </div>
+
+        <div class="module">
+            <h3>History</h3>
+            <div class="history-controls">
+                <button id="clearHistory" class="history-btn">Clear All</button>
+                <button id="downloadCsv" class="history-btn">Download CSV</button>
+            </div>
+            <div id="historyList" class="history-items"></div>
+        </div>
+    </div>
+
+    <script src="sample.js"></script>
+    <script src="decoderlogic.js"></script>
+    <script src="ruleslogic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

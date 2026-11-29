@@ -1,0 +1,1 @@
+const sampleQuery = `TgtProcDisplayName = "powershell.exe" AND IndicatorThreatType in ("Malicious", "Suspicious") AND NetConnStatus in ("Established", "Listen") AND TgtProcCmdLine contains "IEX" AND TgtProcParentDisplayName != "explorer.exe"`;

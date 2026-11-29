@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Tools · Digove</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#1a202c">
+</head>
+<body>
+  <main class="main-content">
+    <div class="container glassmorphic-card">
+      <section class="tool-selection">
+        <div class="select-group">
+          <div class="dropdown-wrapper">
+            <label for="toolSelect" class="sr-only">Select Conversion Tool</label>
+            <select id="toolSelect" aria-label="Select Conversion Tool">
+              <option value="">-- Select Tool --</option>
+            </select>
+            <i class="fas fa-tools dropdown-icon"></i>
+          </div>
+          <div class="dropdown-wrapper">
+            <label for="optionSelect" class="sr-only">Select Target Platform/Option</label>
+            <select id="optionSelect" aria-label="Select Target Platform or Option">
+              <option value="">-- Select Option --</option>
+            </select>
+            <i class="fas fa-globe dropdown-icon"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="conversion-editor">
+        <div class="editor-grid">
+          <div class="textarea-section input-section">
+            <div class="textarea-wrapper">
+              <textarea id="input" placeholder="Enter your data here (e.g., IPs, hashes, URLs, email headers)..." aria-label="Input data for conversion"></textarea>
+              <button class="textarea-icon sample-top-right" aria-label="Load sample data"><i class="fas fa-flask"></i></button>
+              <div class="textarea-controls">
+                <button class="textarea-icon delete" aria-label="Clear input"><i class="fas fa-trash-alt"></i></button>
+                <button class="textarea-icon copy" data-target="input" aria-label="Copy input to clipboard"><i class="fas fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="textarea-section output-section">
+            <div class="textarea-wrapper">
+              <div id="output" class="output-container" aria-label="Converted output query">
+                  <span class="placeholder-text">Converted query will appear here...</span>
+              </div>
+              <div class="textarea-controls">
+                <button class="textarea-icon delete" aria-label="Clear output"><i class="fas fa-trash-alt"></i></button>
+                <button class="textarea-icon copy" data-target="output" aria-label="Copy output to clipboard"><i class="fas fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="convert-button" id="convertBtn" aria-label="Convert data">
+            <span class="button-text">Convert</span>
+            <span class="button-icon"><i class="fas fa-arrow-right"></i></span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <section class="history-section container">
+      <div class="glassmorphic-card">
+        <div class="history-header">
+          <h2 class="history-title"><i class="fas fa-history"></i> Conversion History</h2>
+          <div class="history-header-actions">
+            <button id="downloadHistoryBtn" title="Download History as CSV">
+              Download CSV <i class="fas fa-download"></i>
+            </button>
+            <button id="clearHistoryBtn" title="Clear All History">
+              Clear All History <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table id="historyTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Tool</th>
+                <th>Option</th>
+                <th>Input (Preview)</th>
+                <th>Output (Preview)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="popup" id="successPopup" role="alert" aria-live="polite"></div>
+  <div class="popup error-popup" id="errorPopup" role="alert" aria-live="assertive">
+    <div class="popup-content">
+      <h3 class="popup-title"><i class="fas fa-exclamation-triangle"></i> Error</h3>
+      <p id="error-message"></p>
+    </div>
+    <div class="popup-buttons">
+      <button id="closeErrorPopupBtn" class="popup-button">Close</button>
+    </div>
+  </div>
+
+  <script src="IP_Format_Convertion.js"></script>
+  <script src="Hash_Converter.js"></script>
+  <script src="URL_Domains_Conversion.js"></script>
+  <script src="IP_Hash_Domain_Combination.js"></script>
+  <script src="Email_Header_Extractor.js"></script>
+  <script src="KeyValuePair_Extractor.js"></script>
+  <script src="script.js"></script>
+  <script src="sample-data.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+// sample.js
+const sampleQuery = `TgtProcDisplayName = "powershell.exe" and IndicatorThreatType in ("Malicious", "Suspicious") and NetConnStatus in ("Established", "Listen") and TgtProcCmdline contains "IEX" and TgtProcParentDisplayName != "explorer.exe"`;
