@@ -466,7 +466,7 @@ a.card:hover .card-cta svg { transform: translateX(3px); }
     background: rgba(6, 10, 19, 0.78);
 }
 
-/* Social bar: "Learn from" YouTube | copyright | rotating "For ..." + LinkedIn, X.
+/* Social bar: "Learn from" YouTube | copyright | rotating "For ..." + LinkedIn.
    Used at the bottom of every page (fixed bar in the Wazuh 4.x hub). */
 .social-bar {
     display: grid;
@@ -482,9 +482,6 @@ a.card:hover .card-cta svg { transform: translateX(3px); }
 .foot-icon { display: grid; place-items: center; color: var(--text-muted); transition: color 0.15s, transform 0.15s; }
 .foot-icon svg { width: 20px; height: 20px; }
 .yt-link:hover { color: #ff3b3b; transform: scale(1.1); }
-.x-link { width: 20px; height: 20px; margin-left: 6px; }
-.x-link svg { width: 17px; height: 17px; }
-.x-link.is-placeholder { opacity: 0.45; cursor: default; }
 
 .footer-right { display: flex; align-items: center; gap: 8px; color: var(--text-faint); }
 
