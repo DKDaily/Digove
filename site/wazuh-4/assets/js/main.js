@@ -89,9 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const toolLinks = document.querySelectorAll('.tool-link');
     const homeButton = document.querySelector('header nav a');
     const headerToolTitle = document.getElementById('header-tool-title');
+    const defaultTitle = document.title;
 
     // Function to show the hero and hide the tool viewer/title
     function showHomePage() {
+        toolLinks.forEach(l => l.classList.remove('is-active'));
+        document.title = defaultTitle;
         if (heroSection) heroSection.classList.remove('hidden');
         if (toolViewerContainer) toolViewerContainer.classList.add('hidden');
         if (toolIframe) toolIframe.src = 'about:blank';
@@ -103,6 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Function to load a tool and display its title
     function loadTool(toolSrc, toolTitle) {
+        toolLinks.forEach(l => l.classList.toggle('is-active', l.dataset.toolSrc === toolSrc));
+        document.title = toolTitle + ' · Wazuh 4.x · Digove';
         if (heroSection) heroSection.classList.add('hidden');
         if (toolViewerContainer) toolViewerContainer.classList.remove('hidden');
         if (toolIframe) toolIframe.src = toolSrc;
@@ -117,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         homeButton.addEventListener('click', (event) => {
             event.preventDefault();
             showHomePage();
+            if (location.hash) history.pushState(null, '', location.pathname + location.search);
         });
     }
 
@@ -126,12 +132,27 @@ document.addEventListener('DOMContentLoaded', () => {
             event.preventDefault();
             
             const toolSrc = link.dataset.toolSrc;
-            const toolTitle = link.innerText;
+            const toolTitle = link.dataset.toolTitle || link.innerText;
             
             if (toolSrc) {
                 loadTool(toolSrc, toolTitle);
                 closeMenu();
+                const toolId = link.dataset.toolId;
+                if (toolId && location.hash !== '#' + toolId) history.pushState(null, '', '#' + toolId);
             }
         });
     });
+
+    // --- Deep links: /wazuh-4/#decoder-generator opens that tool; Back returns home ---
+    function openFromHash() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const link = id ? document.querySelector('.tool-link[data-tool-id="' + id.replace(/"/g, '') + '"]') : null;
+        if (link) {
+            loadTool(link.dataset.toolSrc, link.dataset.toolTitle || link.innerText);
+        } else {
+            showHomePage();
+        }
+    }
+    window.addEventListener('popstate', openFromHash);
+    if (location.hash) openFromHash();
 });

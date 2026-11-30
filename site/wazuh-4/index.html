@@ -1,122 +1,151 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wazuh 4.x Tools · Digove</title>
     <meta name="description" content="Browser-based SOC and Wazuh 4.x tools: decoder generator, SentinelOne to Wazuh converter, field normalizer and data extractors.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="theme-color" content="#060a13">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/hub.css">
 </head>
-<body class="antialiased">
+<body class="hub">
 
-    <header class="fixed top-0 left-0 right-0 z-50 p-2">
-        <nav class="relative w-full px-6 py-2 rounded-full frosted-glass flex items-center justify-between">
-            <a href="#" class="text-3xl font-black text-gradient z-20" title="Wazuh 4.x tools home">
-                Wazuh 4.x
-            </a>
-            
-            <div id="header-tool-title" class="hidden absolute left-1/2 -translate-x-1/2 text-xl font-bold text-gradient w-max">
-            </div>
-
-            <div class="flex items-center space-x-4 z-20">
-                <a href="/" id="digove-home-link" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors" title="Back to all Digove tools">&larr; Digove</a>
-                <button id="hamburger-button" class="p-2 rounded-full frosted-glass">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu text-primary">
-                         <line x1="4" x2="20" y1="12" y2="12" />
-                         <line x1="4" x2="20" y1="6" y2="6" />
-                         <line x1="4" x2="20" y1="18" y2="18" />
-                    </svg>
-                </button>
-            </div>
+    <header class="hub-header">
+        <a href="/" id="digove-home-link" class="brand" title="Back to all Digove tools"><span class="brand-mark">D</span><span class="brand-word">Digove</span></a>
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="#" class="crumb" title="Wazuh 4.x tools home">Wazuh 4.x</a>
+            <span id="header-tool-title" class="crumb crumb-current hidden"></span>
         </nav>
-    </header>
-
-    <div id="tools-menu" class="fixed top-0 right-0 h-full w-72 md:w-80 p-6 z-50 transform translate-x-full transition-transform duration-300 ease-in-out frosted-glass-solid rounded-l-3xl">
-        <div class="flex justify-between items-center mb-8">
-            <h2 class="text-2xl font-bold text-gradient">Tools</h2>
-            <button id="close-menu-button" class="p-2 -mr-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x text-primary">
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                </svg>
+        <div class="hub-actions">
+            <a href="/" class="btn btn-ghost btn-sm hide-sm">All collections</a>
+            <button id="hamburger-button" class="btn btn-primary btn-sm" aria-label="Open tools menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Tools</span>
             </button>
         </div>
-        <ul class="flex flex-col space-y-2">
-            <li><a href="#" data-tool-src="./tools/soc-tools/index.html" class="tool-link block p-3 rounded-lg border border-white/20 transition-colors hover:bg-white/10">SOC Tools</a></li>
-            <li><a href="#" data-tool-src="./tools/sentinelone-query-converter/index.html" class="tool-link block p-3 rounded-lg border border-white/20 transition-colors hover:bg-white/10">SentinelOne Query Converter</a></li>
+    </header>
+
+    <aside id="tools-menu" class="translate-x-full" aria-label="Tools menu">
+        <div class="drawer-head">
+            <div>
+                <p class="kicker">Wazuh 4.x</p>
+                <h2>Tools</h2>
+            </div>
+            <button id="close-menu-button" class="icon-btn" aria-label="Close tools menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        <ul class="drawer-list">
+            <li><a href="#" data-tool-src="./tools/soc-tools/index.html" data-tool-id="soc-tools" data-tool-title="SOC Tools" class="tool-link drawer-item">
+                <span class="tool-icon green sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                <span>SOC Tools</span></a></li>
+            <li><a href="#" data-tool-src="./tools/sentinelone-query-converter/index.html" data-tool-id="s1ql-converter" data-tool-title="SentinelOne Query Converter" class="tool-link drawer-item">
+                <span class="tool-icon cyan sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+                <span>SentinelOne Query Converter</span></a></li>
             <li>
-                <button id="wazuh-toggle" class="flex items-center justify-between w-full p-3 rounded-lg border border-white/20 transition-colors hover:bg-white/10">
+                <button id="wazuh-toggle" class="drawer-group" aria-label="Toggle Wazuh tools">
                     <span>Wazuh</span>
-                    <svg id="wazuh-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform">
-                        <path d="m6 9 6 6 6-6" />
-                    </svg>
+                    <svg id="wazuh-chevron" class="rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
-                <ul id="wazuh-submenu" class="hidden mt-2 space-y-2 pl-4">
-                    <li><a href="#" data-tool-src="./tools/wazuh/s1-to-wazuh-converter/index.html" class="tool-link block p-3 rounded-lg border border-white/20 transition-colors hover:bg-white/10">S1 to Wazuh Converter</a></li>
-                    <li><a href="#" data-tool-src="./tools/wazuh/wazuh-decoder-generator/index.html" class="tool-link block p-3 rounded-lg border border-white/20 transition-colors hover:bg-white/10">Wazuh Decoder Generator</a></li>
-                    <li><a href="#" data-tool-src="./tools/wazuh/Wazuh-Decoder-Rules-Fileds-Normalizer/index.html" class="tool-link block p-3 rounded-lg border border-white/20 transition-colors hover:bg-white/10">Wazuh Fields Normalizer(WIP)</a></li>
+                <ul id="wazuh-submenu" class="drawer-sublist">
+                    <li><a href="#" data-tool-src="./tools/wazuh/s1-to-wazuh-converter/index.html" data-tool-id="s1-to-wazuh" data-tool-title="S1 to Wazuh Converter" class="tool-link drawer-item">
+                        <span class="tool-icon violet sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                        <span>S1 to Wazuh Converter</span></a></li>
+                    <li><a href="#" data-tool-src="./tools/wazuh/wazuh-decoder-generator/index.html" data-tool-id="decoder-generator" data-tool-title="Wazuh Decoder Generator" class="tool-link drawer-item">
+                        <span class="tool-icon sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+                        <span>Wazuh Decoder Generator</span></a></li>
+                    <li><a href="#" data-tool-src="./tools/wazuh/Wazuh-Decoder-Rules-Fileds-Normalizer/index.html" data-tool-id="fields-normalizer" data-tool-title="Wazuh Fields Normalizer (WIP)" class="tool-link drawer-item">
+                        <span class="tool-icon amber sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg></span>
+                        <span>Wazuh Fields Normalizer</span><span class="badge badge-wip">WIP</span></a></li>
                 </ul>
             </li>
         </ul>
-    </div>
+        <div class="drawer-foot">
+            <a href="/" class="drawer-back">&larr; All Digove collections</a>
+        </div>
+    </aside>
+    <div class="menu-backdrop" aria-hidden="true"></div>
 
-    <main id="hero-section" class="min-h-screen flex items-center justify-center text-center p-4 sm:p-8">
-        <div class="max-w-5xl mx-auto space-y-6">
-            <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight hero-text-animation">
-                Wazuh 4.x Tools
-            </h1>
-            <p class="text-xl md:text-2xl font-light max-w-3xl mx-auto hero-text-animation delay-1">
-                Transforming complex cyber data into clear, actionable outputs.
-            </p>
-            <p class="text-lg md:text-xl font-light max-w-3xl mx-auto hero-text-animation delay-2 text-slate-400 mt-4">
-                Input Complexity. Output Clarity.
-            </p>
-            <div class="pt-8 hero-text-animation delay-3">
-                <a href="#" id="explore-tools-button" class="cta-button px-10 py-4 rounded-full text-lg inline-block">
-                    Explore Tools
+    <main id="hero-section" class="hub-home">
+        <div class="container">
+            <div class="hub-intro">
+                <span class="eyebrow rise"><span class="dot" aria-hidden="true"></span>Input complexity. Output clarity.</span>
+                <h1 class="rise d1">Wazuh 4.x <span class="grad-text">toolkit</span></h1>
+                <p class="lead rise d2">Transform complex cyber data into clear, actionable outputs. Pick a tool to get started. Everything runs locally in your browser.</p>
+                <div class="hero-actions rise d3">
+                    <a href="#" id="explore-tools-button" class="btn btn-ghost">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+                        Browse tools menu
+                    </a>
+                </div>
+            </div>
+
+            <div class="tools-grid rise d3">
+                <a href="#" data-tool-src="./tools/wazuh/wazuh-decoder-generator/index.html" data-tool-id="decoder-generator" data-tool-title="Wazuh Decoder Generator" class="tool-link card tool-card">
+                    <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+                    <h3>Wazuh Decoder Generator</h3>
+                    <p>Paste CEF, LEEF or syslog key-value logs and get ready-to-use parent and child decoders.</p>
+                    <span class="card-cta">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+                <a href="#" data-tool-src="./tools/wazuh/s1-to-wazuh-converter/index.html" data-tool-id="s1-to-wazuh" data-tool-title="S1 to Wazuh Converter" class="tool-link card tool-card">
+                    <span class="tool-icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <h3>S1 to Wazuh Converter</h3>
+                    <p>Turn SentinelOne detections into Wazuh rules with MITRE tactics and rule levels.</p>
+                    <span class="card-cta">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+                <a href="#" data-tool-src="./tools/sentinelone-query-converter/index.html" data-tool-id="s1ql-converter" data-tool-title="SentinelOne Query Converter" class="tool-link card tool-card">
+                    <span class="tool-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+                    <h3>SentinelOne Query Converter</h3>
+                    <p>Convert legacy Deep Visibility (S1QL 1.0) queries to S1QL 2.0, with conversion history.</p>
+                    <span class="card-cta">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+                <a href="#" data-tool-src="./tools/soc-tools/index.html" data-tool-id="soc-tools" data-tool-title="SOC Tools" class="tool-link card tool-card">
+                    <span class="tool-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                    <h3>SOC Tools</h3>
+                    <p>Extract and reformat hashes, IPs, URLs and domains, email headers and key-value pairs.</p>
+                    <span class="card-cta">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </a>
+                <a href="#" data-tool-src="./tools/wazuh/Wazuh-Decoder-Rules-Fileds-Normalizer/index.html" data-tool-id="fields-normalizer" data-tool-title="Wazuh Fields Normalizer (WIP)" class="tool-link card tool-card">
+                    <div class="card-top">
+                        <span class="tool-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg></span>
+                        <span class="badge badge-wip">In progress</span>
+                    </div>
+                    <h3>Wazuh Fields Normalizer</h3>
+                    <p>Extract fields from decoders or rules and generate a normalized field list, with CSV export.</p>
+                    <span class="card-cta">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
                 </a>
             </div>
         </div>
     </main>
 
-    <div id="tool-viewer-container" class="hidden fixed top-0 left-0 w-full h-full pt-20">
-        <iframe id="tool-iframe" class="w-full h-full" src="about:blank" frameborder="0"></iframe>
+    <div id="tool-viewer-container" class="hidden">
+        <iframe id="tool-iframe" src="about:blank" frameborder="0" title="Selected tool"></iframe>
     </div>
 
-    <footer class="fixed bottom-0 left-0 right-0 z-40 bg-black/30 backdrop-blur-md border-t border-white/10">
-        <div class="w-full px-6 py-3 flex items-center text-slate-400">
-            <div class="flex-1 flex justify-start">
-                 <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube Channel" class="transition-colors hover:text-white">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                         <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 5.83-.25 2.02-1.35 3.03-3.37 3.18-1.9.13-7.2.13-7.2.13s-5.3-.01-7.2-.13c-2.02-.15-3.12-1.16-3.37-3.18C.16 15.8 0 14.19 0 12c0-2.19.16-3.8.44-5.83.25-2.02 1.35-3.03 3.37-3.18 1.9-.13 7.2-.13 7.2-.13s5.3 0 7.2.13c2.02.15 3.12 1.16 3.37 3.18z"/>
-                     </svg>
-                 </a>
-            </div>
-
-            <div class="flex-initial">
-                 <p class="text-sm text-center text-slate-300 whitespace-nowrap">&copy; 2026 Digove. All rights reserved.</p>
-            </div>
-
-            <div class="flex-1 flex justify-end">
-                <div class="footer-right">
-                    <span class="text-sm hidden sm:inline">For</span>
-                    <div class="rotating-text-container">
-                        <div class="rotating-text" id="rotatingText">
-                            <span>Suggestions</span>
-                            <span>Improvements</span>
-                            <span>Collaboration</span>
-                            <span>Appreciation</span>
-                            <span>Feedback</span>
-                        </div>
-                    </div>
-                    <a href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer" id="linkedinLink" title="LinkedIn Profile" class="linkedin-link">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="lucide lucide-linkedin">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle>
-                        </svg>
-                    </a>
+    <footer class="hub-footer social-bar">
+        <div class="sb-left">
+            <span class="hide-sm">Learn from</span>
+            <a href="https://www.youtube.com/@dileepkumarch09" target="_blank" rel="noopener noreferrer" title="YouTube channel" aria-label="YouTube channel" class="foot-icon yt-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        </div>
+        <p class="sb-center">&copy; 2026 Digove.<span class="hide-sm"> All rights reserved.</span></p>
+        <div class="footer-right">
+            <span class="hide-sm">For</span>
+            <div class="rotating-text-container">
+                <div class="rotating-text" id="rotatingText">
+                    <span>Suggestions</span>
+                    <span>Improvements</span>
+                    <span>Collaboration</span>
+                    <span>Appreciation</span>
+                    <span>Feedback</span>
                 </div>
             </div>
+            <a href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer" id="linkedinLink" title="LinkedIn profile" aria-label="LinkedIn profile" class="linkedin-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <span class="foot-icon x-link is-placeholder" title="X profile coming soon" aria-label="X profile coming soon" role="img"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.1 9.4 12.5h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></span>
         </div>
     </footer>
 

@@ -5,22 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wazuh 5.x Tools · Digove</title>
     <meta name="description" content="Wazuh 5.x tools from Digove are coming soon.">
+    <meta name="theme-color" content="#060a13">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="/assets/css/home.css">
 </head>
 <body>
     <header class="site-header">
-        <a href="/" class="brand">Digove</a>
+        <div class="container">
+            <a href="/" class="brand" aria-label="Digove home"><span class="brand-mark">D</span>Digove</a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/#collections">Collections</a></li>
+                    <li><a href="/#tools">Tools</a></li>
+                    <li><a href="/#why">Why Digove</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer">Feedback</a>
+                <a class="btn btn-primary btn-sm" href="/wazuh-4/">Open tools</a>
+            </div>
+        </div>
     </header>
+
     <main>
         <section class="notice">
-            <h1>Wazuh 5.x tools are coming soon</h1>
-            <p>In the meantime, the <a href="/wazuh-4/">Wazuh 4.x tools</a> are live.</p>
+            <div class="container">
+                <span class="eyebrow rise"><span class="dot" aria-hidden="true" style="background:var(--warn);animation:none"></span>In development</span>
+                <h1 class="rise d1">Wazuh 5.x tools are <span class="grad-text">coming soon</span></h1>
+                <p class="rise d2">We're building tools for Wazuh 5.x. In the meantime, the Wazuh 4.x collection is live and free to use.</p>
+                <div class="hero-actions rise d3">
+                    <a class="btn btn-primary" href="/wazuh-4/">Open Wazuh 4.x tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer">Suggest a tool</a>
+                </div>
+            </div>
         </section>
     </main>
-    <footer class="site-footer">
-        <p>&copy; 2026 Digove</p>
+
+    <footer class="site-footer social-bar">
+                    <div class="sb-left">
+                <span class="hide-sm">Learn from</span>
+                <a href="https://www.youtube.com/@dileepkumarch09" target="_blank" rel="noopener noreferrer" title="YouTube channel" aria-label="YouTube channel" class="foot-icon yt-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            </div>
+            <p class="sb-center">&copy; 2026 Digove.<span class="hide-sm"> All rights reserved.</span></p>
+            <div class="footer-right">
+                <span class="hide-sm">For</span>
+                <div class="rotating-text-container">
+                    <div class="rotating-text" id="rotatingText">
+                        <span>Suggestions</span>
+                        <span>Improvements</span>
+                        <span>Collaboration</span>
+                        <span>Appreciation</span>
+                        <span>Feedback</span>
+                    </div>
+                </div>
+                <a href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer" id="linkedinLink" title="LinkedIn profile" aria-label="LinkedIn profile" class="linkedin-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                <span class="foot-icon x-link is-placeholder" title="X profile coming soon" aria-label="X profile coming soon" role="img"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.1 9.4 12.5h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></span>
+            </div>
     </footer>
+    <script src="/assets/js/footer.js" defer></script>
 </body>
 </html>
