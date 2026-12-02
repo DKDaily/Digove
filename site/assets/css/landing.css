@@ -2,10 +2,8 @@
    Everything is scoped under body.landing-page so other pages are unaffected. */
 
 body.landing-page {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 /* Centre glow behind the headline */
@@ -31,10 +29,11 @@ body.landing-page::before {
 
 .landing-main {
     flex: 1;
-    min-height: 0;
     display: flex;
-    align-items: center;
+    flex-direction: column;
 }
+/* auto margins centre vertically but never clip when space runs out */
+.landing-main > .landing { margin: auto; padding: 8px 24px 24px; }
 
 .landing {
     display: flex;
@@ -59,10 +58,10 @@ body.landing-page::before {
 /* Version tiles */
 .versions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
-    max-width: 640px;
+    max-width: 1080px;
     margin-top: clamp(28px, 5vh, 48px);
     text-align: left;
 }
@@ -99,23 +98,22 @@ body.landing-page::before {
 .version:hover::before { opacity: 1; }
 
 .v-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.v-label { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; }
-.v-num {
-    font-size: 2.6rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.v-top .tool-icon { width: 38px; height: 38px; border-radius: 11px; }
+.v-top .tool-icon svg { width: 19px; height: 19px; }
+.v-title {
+    margin-top: 10px;
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
 }
 .v-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.45; }
 .v-cta {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: auto;
+    padding-top: 8px;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--accent-light);
@@ -124,7 +122,8 @@ body.landing-page::before {
 .version:hover .v-cta svg { transform: translateX(3px); }
 
 .version-soon::before { background: radial-gradient(300px 160px at 0% 0%, rgba(148, 163, 184, 0.12), transparent 70%); }
-.version-soon .v-num { background: none; color: var(--text-muted); }
+.version-soon .v-title { color: var(--text-muted); }
+.version-soon .tool-icon { filter: grayscale(1); opacity: 0.7; }
 .version-soon .v-cta { color: var(--text-muted); }
 .version-soon:hover { border-color: var(--border-strong); box-shadow: none; }
 
@@ -134,7 +133,11 @@ body.landing-page::before {
 @media (max-height: 720px) {
     .landing h1 { margin: 16px 0 12px; font-size: clamp(2rem, 4.6vw, 3.2rem); }
     .version { padding: 16px 18px; }
-    .v-num { font-size: 2.1rem; }
+    .v-title { font-size: 1.2rem; margin-top: 6px; }
+}
+
+@media (max-width: 860px) {
+    .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 }
 
 @media (max-width: 640px) {
@@ -143,19 +146,28 @@ body.landing-page::before {
     .landing h1 { margin: 18px 0 12px; }
     .versions { gap: 12px; margin-top: 28px; }
     .version { padding: 16px; gap: 4px; }
-    .v-num { font-size: 2rem; }
-    .v-desc { font-size: 0.82rem; }
-    .v-cta { margin-top: 6px; font-size: 0.85rem; }
-    .badge-soon { font-size: 0; padding: 0; border: 0; background: none; }
-    .badge-soon::after { content: "Soon"; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); }
+    .v-title { font-size: 1.1rem; margin-top: 6px; }
+    .v-desc { display: none; }
+    .v-cta { padding-top: 6px; font-size: 0.85rem; }
+}
+
+@media (max-width: 420px) {
+    .cta-x { display: none; }
 }
 
 @media (max-width: 380px) {
     .v-desc { display: none; }
 }
 
-/* If a screen is too short to fit everything, allow scrolling rather than clipping */
-@media (max-height: 520px) {
-    body.landing-page { height: auto; min-height: 100dvh; overflow: auto; }
-    .landing-main { padding: 24px 0; }
+/* Very small phones (320px wide, e.g. iPhone SE): drop the eyebrow and tighten */
+@media (max-width: 340px), (max-width: 640px) and (max-height: 600px) {
+    .landing .eyebrow { display: none; }
+    .landing h1 { font-size: 1.8rem; margin: 0 0 10px; }
+    .landing .lead { font-size: 0.92rem; }
+    .versions { margin-top: 20px; gap: 10px; }
+    .version { padding: 12px; }
+    .v-top .tool-icon { width: 32px; height: 32px; border-radius: 9px; }
+    .v-top .tool-icon svg { width: 16px; height: 16px; }
+    .badge { font-size: 0.68rem; padding: 2px 7px; }
+    .v-title { font-size: 1rem; }
 }
