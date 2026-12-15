@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wazuh 4.x to 5.x Rule Converter · Digove</title>
+    <meta name="description" content="Convert Wazuh 4.x XML rules to Wazuh 5.x Sigma-style YAML rules: one rule, a whole rules file, or many files at once. Runs in your browser.">
+    <meta name="theme-color" content="#060a13">
+    <meta property="og:title" content="Wazuh 4.x to 5.x Rule Converter · Digove">
+    <meta property="og:description" content="Convert Wazuh 4.x XML rules to 5.x YAML, with a report of what needs a manual rewrite.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.digove.com/wazuh-5/rule-converter/">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="/assets/css/home.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="rc-page">
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="brand" aria-label="Digove home"><span class="brand-mark">D</span>Digove</a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/wazuh-4/">Wazuh 4.x</a></li>
+                    <li><a href="/wazuh-5/" aria-current="page">Wazuh 5.x</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer">Feedback</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="rc-main">
+        <div class="container">
+            <div class="rc-head rise">
+                <a class="rc-crumb" href="/wazuh-5/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Wazuh 5.x tools</a>
+                <h1>Rule converter <span class="grad-text">4.x &rarr; 5.x</span></h1>
+                <p>Turn Wazuh 4.x XML rules into Wazuh 5.x Sigma-style YAML. Levels, MITRE, compliance and field names are mapped for you, <code>if_sid</code> chains in the same batch are flattened, and every rule gets a note on what still needs a human. Nothing leaves your browser.</p>
+            </div>
+
+            <section class="rc-options rise d1" aria-label="Conversion options">
+                <label class="rc-field">
+                    <span>Integration title <em>(logsource.product)</em></span>
+                    <input type="text" id="optIntegration" placeholder="e.g. sshd" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="rc-field">
+                    <span>Author <em>(optional)</em></span>
+                    <input type="text" id="optAuthor" placeholder="Your name or team" autocomplete="off">
+                </label>
+                <label class="rc-switch" title="4.x &lt;match&gt; ignored case. 5.x matching is case-sensitive. On: write a case-insensitive regex. Off: write a readable |contains.">
+                    <input type="checkbox" id="optIgnoreCase">
+                    <span class="rc-switch-ui" aria-hidden="true"></span>
+                    <span>Ignore case in &lt;match&gt;</span>
+                </label>
+                <label class="rc-switch" title="Keep the 4.x rule groups (like authentication_failed) as tags.">
+                    <input type="checkbox" id="optKeepGroups" checked>
+                    <span class="rc-switch-ui" aria-hidden="true"></span>
+                    <span>Keep 4.x groups as tags</span>
+                </label>
+            </section>
+
+            <div class="rc-tabs rise d2" role="tablist" aria-label="Conversion mode">
+                <button role="tab" class="rc-tab is-active" id="tab-single" aria-selected="true" aria-controls="panel-single" data-mode="single">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                    Single rule</button>
+                <button role="tab" class="rc-tab" id="tab-multi" aria-selected="false" aria-controls="panel-multi" data-mode="multi" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+                    Multiple rules</button>
+                <button role="tab" class="rc-tab" id="tab-bulk" aria-selected="false" aria-controls="panel-bulk" data-mode="bulk" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                    Bulk files</button>
+            </div>
+
+            <!-- Single rule -->
+            <section class="rc-panel" id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+                <div class="rc-split">
+                    <div class="rc-pane">
+                        <div class="rc-pane-bar">
+                            <span class="rc-pane-title">Wazuh 4.x rule <em>XML</em></span>
+                            <div class="rc-actions">
+                                <button class="rc-btn" type="button" data-sample="single">Load sample</button>
+                                <button class="rc-btn" type="button" data-clear="singleInput">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="singleInput" class="rc-code" spellcheck="false" placeholder="Paste one &lt;rule&gt; here (the &lt;group&gt; wrapper is optional)"></textarea>
+                    </div>
+                    <div class="rc-pane">
+                        <div class="rc-pane-bar">
+                            <span class="rc-pane-title">Wazuh 5.x rule <em>YAML</em> <span id="singleStatus"></span></span>
+                            <div class="rc-actions">
+                                <button class="rc-btn" type="button" id="singleCopy" disabled>Copy</button>
+                                <button class="rc-btn rc-btn-primary" type="button" id="singleDownload" disabled>Download .yml</button>
+                            </div>
+                        </div>
+                        <pre id="singleOutput" class="rc-code rc-out" tabindex="0"><span class="rc-empty">The converted rule appears here as you type.</span></pre>
+                    </div>
+                </div>
+                <div id="singleNotes" class="rc-notes" aria-live="polite"></div>
+            </section>
+
+            <!-- Multiple rules -->
+            <section class="rc-panel" id="panel-multi" role="tabpanel" aria-labelledby="tab-multi" hidden>
+                <div class="rc-pane">
+                    <div class="rc-pane-bar">
+                        <span class="rc-pane-title">Wazuh 4.x rules file <em>XML</em></span>
+                        <div class="rc-actions">
+                            <button class="rc-btn" type="button" data-sample="multi">Load sample</button>
+                            <button class="rc-btn" type="button" data-clear="multiInput">Clear</button>
+                            <button class="rc-btn rc-btn-primary" type="button" id="multiConvert">Convert all</button>
+                        </div>
+                    </div>
+                    <textarea id="multiInput" class="rc-code rc-tall" spellcheck="false" placeholder="Paste a whole rules file, or several &lt;rule&gt; blocks. Rules linked by if_sid are flattened when both are pasted."></textarea>
+                </div>
+                <div id="multiResults"></div>
+            </section>
+
+            <!-- Bulk files -->
+            <section class="rc-panel" id="panel-bulk" role="tabpanel" aria-labelledby="tab-bulk" hidden>
+                <div class="rc-drop" id="bulkDrop" tabindex="0" role="button" aria-label="Choose Wazuh 4.x rule files">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                    <strong>Drop .xml rule files or a folder here</strong>
+                    <span>or <button type="button" class="rc-link" id="bulkPickFiles">choose files</button> / <button type="button" class="rc-link" id="bulkPickFolder">choose a folder</button>. Rules from all files are converted together, so if_sid chains across files are flattened too.</span>
+                    <input type="file" id="bulkFiles" accept=".xml,text/xml" multiple hidden>
+                    <input type="file" id="bulkFolder" webkitdirectory multiple hidden>
+                </div>
+                <div id="bulkFileList" class="rc-filelist"></div>
+                <div id="bulkResults"></div>
+            </section>
+
+            <details class="rc-help">
+                <summary>What the converter does, and what it can't</summary>
+                <div class="rc-help-body">
+                    <div>
+                        <h3>Converted for you</h3>
+                        <ul>
+                            <li>Level 0&ndash;16 to <code>informational</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>critical</code> (level 0 and <code>noalert</code> become <code>enabled: false</code>).</li>
+                            <li>Fields to the Wazuh Common Schema: <code>srcip</code> &rarr; <code>source.ip</code>, <code>user</code> &rarr; <code>user.name</code>, <code>action</code> &rarr; <code>event.action</code>, <code>id</code> &rarr; <code>event.code</code> and more.</li>
+                            <li><code>&lt;match&gt;</code> and <code>&lt;regex&gt;</code> to <code>message|contains</code>, <code>|startswith</code>, <code>|endswith</code> or <code>|re</code>; OS_Regex is translated.</li>
+                            <li><code>negate="yes"</code> and <code>!</code> values to <code>and not filter_&hellip;</code> selections; IP ranges to <code>|cidr</code>.</li>
+                            <li>MITRE technique IDs to tactic, technique and sub-technique objects with names, and revoked IDs to their replacements.</li>
+                            <li>Compliance groups (<code>pci_dss_</code>, <code>gdpr_</code>, <code>hipaa_</code>, <code>nist_800_53_</code>, <code>tsc_</code>&hellip;) to the <code>compliance</code> object.</li>
+                            <li><code>if_sid</code> chains flattened into one self-contained rule when the parent is in the same batch; <code>&lt;var&gt;</code> values inlined; <code>$(field)</code> in descriptions to <code>{{ field }}</code> titles.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Flagged for a human</h3>
+                        <ul>
+                            <li><strong>Manual:</strong> correlation (<code>frequency</code>, <code>timeframe</code>, <code>same_*</code>, <code>if_matched_*</code>), <code>if_group</code>, parents outside the batch, CDB <code>&lt;list&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;weekday&gt;</code>, <code>&lt;check_diff&gt;</code>.</li>
+                            <li><strong>Review:</strong> decoder fields with no known WCS name, OS_Regex translations, a missing integration title, <code>&lt;options&gt;</code>, <code>ignore</code>.</li>
+                            <li>Always confirm field names with <strong>logtest</strong> before you load rules: 5.x rejects unknown fields and matching is case-sensitive.</li>
+                        </ul>
+                        <p class="rc-src">Based on the official <a href="https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/rules-4x-to-5x.md" target="_blank" rel="noopener noreferrer">Wazuh 4.x to 5.x rule migration guide</a>. Wazuh 5.0 is still a release candidate, so the format may change.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </main>
+
+    <footer class="site-footer social-bar">
+                    <div class="sb-left">
+                <span class="hide-sm">Learn from</span>
+                <a href="https://www.youtube.com/@dileepkumarch09" target="_blank" rel="noopener noreferrer" title="YouTube channel" aria-label="YouTube channel" class="foot-icon yt-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            </div>
+            <p class="sb-center">&copy; 2026 Digove.<span class="hide-sm"> All rights reserved.</span></p>
+            <div class="footer-right">
+                <span class="hide-sm">For</span>
+                <div class="rotating-text-container">
+                    <div class="rotating-text" id="rotatingText">
+                        <span>Suggestions</span>
+                        <span>Improvements</span>
+                        <span>Collaboration</span>
+                        <span>Appreciation</span>
+                        <span>Feedback</span>
+                    </div>
+                </div>
+                <a href="https://www.linkedin.com/in/dileep-kumar-ch-473725a0/" target="_blank" rel="noopener noreferrer" id="linkedinLink" title="LinkedIn profile" aria-label="LinkedIn profile" class="linkedin-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            </div>
+    </footer>
+    <script src="/assets/js/footer.js" defer></script>
+    <script src="mitre.js"></script>
+    <script src="converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
