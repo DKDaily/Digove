@@ -108,6 +108,20 @@
             (which ? '<ul>' + which + '</ul>' : '') + '</div></div>';
     }
 
+    var WARN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+    function xmlAlert(list, withFile) {
+        if (!list || !list.length) return '';
+        var total = list.reduce(function (n, x) { return n + x.errors.length; }, 0);
+        var head = withFile
+            ? (list.length === 1 ? esc(list[0].file) + ' has broken XML and was not converted.' : list.length + ' files have broken XML and were not converted.')
+            : 'The XML is not complete. Fix ' + (total === 1 ? 'this' : 'these ' + total + ' problems') + ' and it converts.';
+        return '<div class="rc-alert" role="alert">' + WARN_ICON + '<div><strong>' + head + '</strong>' +
+            list.map(function (x) {
+                return (withFile ? '<p class="rc-alert-file">' + esc(x.file) + '</p>' : '') + '<ul class="rc-xml-errors">' +
+                    x.errors.map(function (e) { return '<li><span class="rc-line">Line ' + e.line + '</span>' + esc(e.msg) + '</li>'; }).join('') + '</ul>';
+            }).join('') + '</div></div>';
+    }
+
     function notesHtml(r) {
         var html = '';
         function list(items, kind, title) {
@@ -243,6 +257,12 @@
             return;
         }
         var res = C.convert([{ name: '', text: text }], opts());
+        if (res.xmlErrors.length) {
+            out.innerHTML = '<span class="rc-empty rc-bad">The XML is broken, so nothing was converted. See what is missing below.</span>';
+            notes.innerHTML = xmlAlert(res.xmlErrors, false);
+            status.innerHTML = '';
+            return;
+        }
         if (!res.results.length) {
             if (res.decoderOnly.length) {
                 out.innerHTML = '<span class="rc-empty rc-bad">This is a decoder, not a rule. Please paste a rule (see the note below).</span>';
@@ -282,6 +302,11 @@
     function renderResults(id, res, withFile, scroll) {
         var old = $(id), container = old.cloneNode(false);
         old.parentNode.replaceChild(container, old); // fresh node: no stale listeners
+        var xmlHtml = xmlAlert(res.xmlErrors, withFile);
+        if (!res.results.length && xmlHtml) {
+            container.innerHTML = xmlHtml + (res.decoderOnly.length ? decoderAlert(withFile ? res.decoderOnly : null) : '');
+            return;
+        }
         if (!res.results.length && res.decoderOnly.length && res.decoderOnly.length === res.errors.length) {
             container.innerHTML = decoderAlert(withFile ? res.decoderOnly : null);
             return;
@@ -292,7 +317,7 @@
             return;
         }
         var c = res.counts, filter = 'all';
-        container.innerHTML =
+        container.innerHTML = xmlHtml +
             '<div class="rc-summary">' +
                 '<button type="button" class="rc-stat is-active" data-filter="all"><span>' + c.total + '</span>Rules</button>' +
                 '<button type="button" class="rc-stat is-ready" data-filter="ready"><span>' + c.ready + '</span>Ready</button>' +

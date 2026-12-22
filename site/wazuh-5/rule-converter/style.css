@@ -135,6 +135,11 @@ textarea.rc-code::placeholder { color: var(--text-faint); }
 .rc-alert strong { display: block; color: #fecdd3; font-size: 1rem; margin-bottom: 4px; }
 .rc-alert p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
 .rc-alert ul { margin: 8px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 0.86rem; }
+.rc-alert > div { min-width: 0; }
+.rc-alert .rc-xml-errors { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.rc-xml-errors li { display: flex; gap: 10px; align-items: baseline; color: var(--text); font-size: 0.9rem; line-height: 1.5; }
+.rc-line { flex: none; font-family: var(--mono); font-size: 0.75rem; color: #fda4af; background: rgba(251, 113, 133, 0.14); border-radius: 6px; padding: 1px 7px; }
+.rc-alert-file { margin: 12px 0 0 !important; font-family: var(--mono); font-size: 0.8rem !important; color: var(--text) !important; }
 
 /* Status badges */
 .rc-badge {

@@ -30,29 +30,61 @@
     }
 
     function parseXml(src) {
+        // Lenient parse that also reports structural problems (unclosed, mismatched or malformed tags).
         var rootNode = { name: '#root', attrs: {}, children: [], text: '' };
-        var stack = [rootNode];
+        var stack = [rootNode], errors = [];
         var re = /<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>|<\/\s*([\w:.-]+)\s*>|<([\w:.-]+)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/gi;
         var last = 0, m;
-        function addText(t) { stack[stack.length - 1].text += t; }
+        var lineStarts = [0];
+        for (var k = 0; k < src.length; k++) if (src.charCodeAt(k) === 10) lineStarts.push(k + 1);
+        function lineOf(idx) {
+            var lo = 0, hi = lineStarts.length - 1;
+            while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (lineStarts[mid] <= idx) lo = mid; else hi = mid - 1; }
+            return lo + 1;
+        }
+        function label(n) {
+            var a = n.attrs.id ? ' id="' + n.attrs.id + '"' : n.attrs.name ? ' name="' + n.attrs.name + '"' : '';
+            return '<' + n.name + a + '>';
+        }
+        function addText(t, at) {
+            stack[stack.length - 1].text += decodeEntities(t);
+            var bad = /<!--|<\/?[A-Za-z][^<]*/.exec(t);
+            if (bad) {
+                var snippet = bad[0].replace(/\s+/g, ' ').trim().slice(0, 40);
+                errors.push({ line: lineOf(at + bad.index), msg: bad[0].indexOf('<!--') === 0
+                    ? 'A comment is opened with <!-- but never closed with -->.'
+                    : 'Broken tag "' + snippet + (bad[0].length > 40 ? '\u2026' : '') + '". Check for a missing ">" or an attribute value without quotes.' });
+            }
+        }
         while ((m = re.exec(src))) {
-            if (m.index > last) addText(decodeEntities(src.slice(last, m.index)));
+            if (m.index > last) addText(src.slice(last, m.index), last);
             last = re.lastIndex;
-            if (m[1] != null) { addText(m[1]); continue; }
+            if (m[1] != null) { stack[stack.length - 1].text += m[1]; continue; }
             if (m[2]) {
-                var name = m[2].toLowerCase();
-                for (var i = stack.length - 1; i > 0; i--) {
-                    if (stack[i].name === name) { stack.length = i; break; }
+                var name = m[2].toLowerCase(), line = lineOf(m.index), found = -1;
+                for (var i = stack.length - 1; i > 0; i--) if (stack[i].name === name) { found = i; break; }
+                if (found < 0) {
+                    errors.push({ line: line, msg: '</' + m[2] + '> closes a tag that was never opened.' });
+                } else {
+                    for (var j = stack.length - 1; j > found; j--) {
+                        errors.push({ line: stack[j].line, msg: label(stack[j]) + ' is never closed. Add </' + stack[j].name + '> before </' + m[2] + '> on line ' + line + '.' });
+                    }
+                    stack.length = found;
                 }
                 continue;
             }
             if (m[3]) {
-                var node = { name: m[3].toLowerCase(), attrs: parseAttrs(m[4] || ''), children: [], text: '' };
+                var node = { name: m[3].toLowerCase(), attrs: parseAttrs(m[4] || ''), children: [], text: '', line: lineOf(m.index) };
                 stack[stack.length - 1].children.push(node);
                 if (!m[5]) stack.push(node);
             }
         }
-        if (last < src.length) addText(decodeEntities(src.slice(last)));
+        if (last < src.length) addText(src.slice(last), last);
+        for (var e = stack.length - 1; e > 0; e--) {
+            errors.push({ line: stack[e].line, msg: label(stack[e]) + ' is never closed. Add </' + stack[e].name + '> at the end.' });
+        }
+        errors.sort(function (a, b) { return a.line - b.line; });
+        rootNode.errors = errors;
         return rootNode;
     }
 
@@ -156,7 +188,7 @@
                 else walk(ch, groups);
             });
         })(tree, []);
-        return { rules: rules, vars: vars, decoders: decoders };
+        return { rules: rules, vars: vars, decoders: decoders, xmlErrors: tree.errors };
     }
 
     /* ---------- Per-rule analysis into an intermediate form ---------- */
@@ -551,9 +583,14 @@
     // sources: [{name, text}]; opts: {integration, author, ignoreCase, keepGroups}
     function convert(sources, opts) {
         opts = opts || {};
-        var all = [], vars = {}, errors = [], decoderOnly = [], decodersSkipped = 0;
+        var all = [], vars = {}, errors = [], decoderOnly = [], decodersSkipped = 0, xmlErrors = [];
         sources.forEach(function (s) {
             var c = collect(s.text || '', s.name || '');
+            if (c.xmlErrors.length) {
+                // Broken XML: do not convert this source, report where it is broken.
+                xmlErrors.push({ file: s.name || '', errors: c.xmlErrors });
+                return;
+            }
             Object.keys(c.vars).forEach(function (k) { vars[k] = c.vars[k]; });
             var where = s.name ? s.name + ': ' : '';
             if (!c.rules.length && c.decoders) {
@@ -574,7 +611,7 @@
         var results = analysed.map(function (r) { return convertOne(r, byId, opts); });
         var counts = { total: results.length, ready: 0, review: 0, manual: 0 };
         results.forEach(function (x) { counts[x.status]++; });
-        return { results: results, counts: counts, errors: errors, decoderOnly: decoderOnly, decodersSkipped: decodersSkipped };
+        return { results: results, counts: counts, errors: errors, decoderOnly: decoderOnly, decodersSkipped: decodersSkipped, xmlErrors: xmlErrors };
     }
 
     var api = { convert: convert, parseXml: parseXml, osregexToRe: osregexToRe, LEVELS: LEVELS, FIELD_MAP: FIELD_MAP,
