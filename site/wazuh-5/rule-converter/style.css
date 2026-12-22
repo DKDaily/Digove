@@ -103,6 +103,7 @@ textarea.rc-code::placeholder { color: var(--text-faint); }
 .rc-tall { min-height: 300px; }
 .rc-out { white-space: pre; overflow: auto; max-height: 640px; }
 .rc-empty { color: var(--text-faint); white-space: normal; font-family: 'Inter', system-ui, sans-serif; }
+.rc-bad { color: #fb7185; font-weight: 600; }
 .y-key { color: #7cb3ff; }
 .y-str { color: #a5e3c4; }
 .y-lit { color: #f9c97a; }
@@ -123,6 +124,17 @@ textarea.rc-code::placeholder { color: var(--text-faint); }
 .rc-note-review { border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.05); }
 .rc-note-review strong { color: var(--warn); }
 .rc-note-info strong { color: var(--accent-light); }
+
+/* Wrong-input alert (e.g. a decoder pasted instead of a rule) */
+.rc-alert {
+    display: flex; gap: 14px; align-items: flex-start; margin-top: 16px;
+    padding: 16px 18px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.1);
+}
+.rc-alert > svg { width: 24px; height: 24px; flex: none; color: #fb7185; margin-top: 1px; }
+.rc-alert strong { display: block; color: #fecdd3; font-size: 1rem; margin-bottom: 4px; }
+.rc-alert p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+.rc-alert ul { margin: 8px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 0.86rem; }
 
 /* Status badges */
 .rc-badge {

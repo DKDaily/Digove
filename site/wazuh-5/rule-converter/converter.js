@@ -146,16 +146,17 @@
 
     function collect(src, fileName) {
         var tree = parseXml(src);
-        var rules = [], vars = {};
+        var rules = [], vars = {}, decoders = 0;
         (function walk(node, groups) {
             node.children.forEach(function (ch) {
                 if (ch.name === 'var' && ch.attrs.name) vars[ch.attrs.name] = trim(ch.text);
                 else if (ch.name === 'group') walk(ch, groups.concat((ch.attrs.name || '').split(',')));
+                else if (ch.name === 'decoder') decoders++;
                 else if (ch.name === 'rule') rules.push({ node: ch, groups: groups.map(trim).filter(Boolean), file: fileName || '' });
                 else walk(ch, groups);
             });
         })(tree, []);
-        return { rules: rules, vars: vars };
+        return { rules: rules, vars: vars, decoders: decoders };
     }
 
     /* ---------- Per-rule analysis into an intermediate form ---------- */
@@ -550,11 +551,20 @@
     // sources: [{name, text}]; opts: {integration, author, ignoreCase, keepGroups}
     function convert(sources, opts) {
         opts = opts || {};
-        var all = [], vars = {}, errors = [];
+        var all = [], vars = {}, errors = [], decoderOnly = [], decodersSkipped = 0;
         sources.forEach(function (s) {
             var c = collect(s.text || '', s.name || '');
             Object.keys(c.vars).forEach(function (k) { vars[k] = c.vars[k]; });
-            if (!c.rules.length) errors.push((s.name ? s.name + ': ' : '') + 'no <rule> elements found.');
+            var where = s.name ? s.name + ': ' : '';
+            if (!c.rules.length && c.decoders) {
+                decoderOnly.push(s.name || '');
+                errors.push(s.name ? s.name + ': this is a decoder file, not rules, so it was skipped.' : 'This is a decoder, not a rule. Please paste a rule.');
+            } else if (!c.rules.length) {
+                errors.push(where + 'no <rule> elements found.');
+            } else if (c.decoders) {
+                decodersSkipped += c.decoders;
+                errors.push(where + c.decoders + ' <decoder> block' + (c.decoders > 1 ? 's were' : ' was') + ' skipped. This tool converts rules only.');
+            }
             all = all.concat(c.rules);
         });
         var ctx = { vars: vars, opts: opts };
@@ -564,7 +574,7 @@
         var results = analysed.map(function (r) { return convertOne(r, byId, opts); });
         var counts = { total: results.length, ready: 0, review: 0, manual: 0 };
         results.forEach(function (x) { counts[x.status]++; });
-        return { results: results, counts: counts, errors: errors };
+        return { results: results, counts: counts, errors: errors, decoderOnly: decoderOnly, decodersSkipped: decodersSkipped };
     }
 
     var api = { convert: convert, parseXml: parseXml, osregexToRe: osregexToRe, LEVELS: LEVELS, FIELD_MAP: FIELD_MAP,

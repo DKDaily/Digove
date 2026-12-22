@@ -100,6 +100,14 @@
         }).join('\n');
     }
 
+    function decoderAlert(files) {
+        var which = files && files.length && files[0] ? '<li>Decoder file' + (files.length > 1 ? 's' : '') + ': ' + files.map(esc).join(', ') + '</li>' : '';
+        return '<div class="rc-alert" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
+            '<div><strong>This is a decoder, not a rule. Please paste a rule.</strong>' +
+            '<p>This tool converts Wazuh 4.x <b>rules</b>, which start with <code>&lt;rule id="&hellip;" level="&hellip;"&gt;</code>. Your input starts with <code>&lt;decoder name="&hellip;"&gt;</code>. Click <b>Load sample</b> to see a rule.</p>' +
+            (which ? '<ul>' + which + '</ul>' : '') + '</div></div>';
+    }
+
     function notesHtml(r) {
         var html = '';
         function list(items, kind, title) {
@@ -236,8 +244,14 @@
         }
         var res = C.convert([{ name: '', text: text }], opts());
         if (!res.results.length) {
-            out.innerHTML = '<span class="rc-empty">No &lt;rule&gt; found yet. Paste a full &lt;rule id="&hellip;" level="&hellip;"&gt; &hellip; &lt;/rule&gt; block.</span>';
-            notes.innerHTML = ''; status.innerHTML = '';
+            if (res.decoderOnly.length) {
+                out.innerHTML = '<span class="rc-empty rc-bad">This is a decoder, not a rule. Please paste a rule (see the note below).</span>';
+                notes.innerHTML = decoderAlert();
+            } else {
+                out.innerHTML = '<span class="rc-empty">No &lt;rule&gt; found yet. Paste a full &lt;rule id="&hellip;" level="&hellip;"&gt; &hellip; &lt;/rule&gt; block.</span>';
+                notes.innerHTML = '';
+            }
+            status.innerHTML = '';
             return;
         }
         var target = res.results[res.results.length - 1];
@@ -247,6 +261,7 @@
         var extra = res.results.length > 1
             ? '<div class="rc-note rc-note-info"><strong>' + res.results.length + ' rules found</strong><ul><li>Showing the last one (' + esc(target.id) + '), with the others used to flatten if_sid chains. Use <a href="#multi" class="rc-goto" data-goto="multi">Multiple rules</a> to convert them all.</li></ul></div>'
             : '';
+        if (res.decodersSkipped) extra += '<div class="rc-note rc-note-review"><strong>Decoder skipped</strong><ul><li>' + res.decodersSkipped + ' &lt;decoder&gt; block' + (res.decodersSkipped > 1 ? 's were' : ' was') + ' ignored. This tool converts rules only.</li></ul></div>';
         notes.innerHTML = notesHtml(target) + extra;
         $('singleCopy').disabled = $('singleDownload').disabled = false;
     }
@@ -267,6 +282,10 @@
     function renderResults(id, res, withFile, scroll) {
         var old = $(id), container = old.cloneNode(false);
         old.parentNode.replaceChild(container, old); // fresh node: no stale listeners
+        if (!res.results.length && res.decoderOnly.length && res.decoderOnly.length === res.errors.length) {
+            container.innerHTML = decoderAlert(withFile ? res.decoderOnly : null);
+            return;
+        }
         if (res.errors.length && !res.results.length) {
             container.innerHTML = '<div class="rc-note rc-note-manual"><strong>Nothing to convert</strong><ul>' +
                 res.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
