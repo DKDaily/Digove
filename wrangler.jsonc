@@ -3,6 +3,10 @@
 {
   "name": "digove",
   "compatibility_date": "2025-11-01",
+  // Builds the Jobs section from jobs/jobs.json before every deploy
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./site",
     "not_found_handling": "404-page"

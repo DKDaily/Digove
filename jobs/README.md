@@ -1,0 +1,55 @@
+# Updating the Jobs section
+
+All jobs live in one file: [`jobs.json`](jobs.json). You never need to touch the page code.
+You can edit it on GitHub: open the file, click the pencil icon, make the change, then **Commit changes** to `main`. The site updates by itself in a minute or two.
+
+## Add a job
+
+1. Open `jobs.json` and paste this right after the first `[`, above the other jobs.
+2. Fill it in, and keep the comma after the last `}`.
+3. Commit the change.
+
+```json
+  {
+    "number": "02",
+    "slug": "02-company-role-city",
+    "role": "",
+    "company": "",
+    "city": "",
+    "workMode": "",
+    "experience": "",
+    "level": "Freshers",
+    "degree": "",
+    "skills": ["Skill one", "Skill two"],
+    "pay": "",
+    "lastDate": "",
+    "dateAdded": "",
+    "status": "Open",
+    "officialLink": "https://",
+    "instagramLink": "",
+    "youtubeLink": ""
+  },
+```
+
+- **Leave a field as `""` when the posting doesn't state it.** The page hides it. For no skills, use `[]`.
+- **Required:** `number`, `slug`, `role`, `company`, `city`, `level`, `status`, `officialLink`.
+- **`slug`** is the page address: `/jobs/02-company-role-city`. Use only small letters, numbers and hyphens. Don't change it after you share the link.
+- **`level`** is `"Freshers"` or `"Experienced"`. If a job suits both, use `["Freshers", "Experienced"]`.
+- **`city`** can also be a list: `["Hyderabad", "Pune"]`.
+- **`experience`:** the job card shows the part before the first comma; the job page shows all of it.
+- **`lastDate`** and **`dateAdded`** are shown exactly as you type them, such as `"15 January 2027"`.
+- Jobs are listed by number, highest first.
+
+## Add the video links later
+
+Put the links in `instagramLink` and `youtubeLink` and commit. Buttons for them then appear on the job page.
+
+## Close a job
+
+Change `"status": "Open"` to `"status": "Closed"` and commit. Don't delete the job. Its page stays, shows "This job is closed", and loses the apply button.
+
+## If you make a mistake
+
+A missing comma, a wrong field name or a missing required field stops the update, and the live site stays as it was. The build log in Cloudflare and the red cross next to the commit on GitHub say what to fix.
+
+WhatsApp and LinkedIn remember a link's preview for a while, so a change to a job may not show in old previews.

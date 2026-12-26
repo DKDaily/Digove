@@ -127,6 +127,13 @@ body.landing-page::before {
 .version-soon .v-cta { color: var(--text-muted); }
 .version-soon:hover { border-color: var(--border-strong); box-shadow: none; }
 
+/* Jobs: one full-width row above the tool tiles, on every screen size */
+.version.version-jobs { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 16px; padding-block: 16px; }
+.version-jobs .v-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.version-jobs .v-title { margin-top: 0; }
+.version-jobs .v-desc { display: block; }
+.version-jobs .v-cta { margin: 0; padding: 0; white-space: nowrap; }
+
 .landing-page .site-footer { margin-top: 0; flex: none; }
 
 /* Short or narrow screens: tighten so it still fits one screen */

@@ -1,0 +1,11 @@
+{
+  "name": "digove",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_jobs.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
