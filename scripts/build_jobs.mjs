@@ -246,7 +246,7 @@ ${isOpen(job)
         ? `                <a class="btn btn-primary btn-apply" href="${esc(job.officialLink)}" target="_blank" rel="noopener noreferrer">Apply on the official site ${ICONS.external}</a>`
         : '                <p class="closed-note">This job is closed</p>'}
                 <div class="job-share">
-                    <a class="btn btn-ghost" href="${esc(share)}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">${ICONS.whatsapp}WhatsApp</a>
+                    <a class="btn btn-ghost" href="${esc(share)}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}Share on WhatsApp</a>
                     <button class="btn btn-ghost" type="button" data-copy="${ORIGIN}${path}">${ICONS.copy}<span aria-live="polite">Copy link</span></button>
                 </div>
                 <p class="disclaimer">${DISCLAIMER}</p>

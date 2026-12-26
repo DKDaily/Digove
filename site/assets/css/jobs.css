@@ -63,8 +63,8 @@
 .job-sub { font-size: 1.1rem; color: #cbd5e1; margin: 0 0 20px; }
 .btn-apply { width: 100%; min-height: 58px; font-size: 1.1rem; white-space: normal; }
 .closed-note { margin: 0; padding: 16px; border-radius: var(--radius-sm); text-align: center; font-weight: 700; font-size: 1.1rem; color: #fca5a5; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); }
-.job-share { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
-.job-share .btn { min-height: 48px; padding: 10px 12px; }
+.job-share { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.job-share .btn { flex: 1 1 auto; min-height: 48px; padding: 10px 12px; }
 .job .disclaimer { margin: 14px 0 22px; text-align: center; }
 
 .job-facts { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
