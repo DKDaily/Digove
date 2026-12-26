@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+
+# Generated from jobs/jobs.json by scripts/build_jobs.mjs on every deploy
+/site/jobs.html
+/site/jobs/
+/site/assets/img/jobs/

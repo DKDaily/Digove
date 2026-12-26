@@ -16,20 +16,22 @@ site/                 Everything Cloudflare Pages serves (output directory)
     index.html        Hub that opens each tool in an iframe
     tools/            One folder per tool
   wazuh-5/            Wazuh 5.x tools (coming soon)
+jobs/
+  jobs.json           Every job on /jobs. How to add or close one: jobs/README.md
 scripts/
+  build_jobs.mjs      Builds /jobs, the job pages and preview images from jobs.json
   check_links.py      Fails if a page links to a local file that doesn't exist
 .github/workflows/    Runs the link check on every pull request
 ```
 
 ## Run locally
 
-No build step. Serve `site/` with any static server, for example:
-
 ```
-python3 -m http.server 8000 --directory site
+npm ci
+npx wrangler dev
 ```
 
-Then open http://localhost:8000.
+This builds the Jobs section and serves the site the way Cloudflare does. The tools have no build step, so for those any static server on `site/` also works.
 
 Check links before pushing:
 
@@ -42,7 +44,7 @@ python3 scripts/check_links.py
 Hosted on Cloudflare Workers (static assets only), connected to this repository through Workers Builds. `wrangler.jsonc` tells Cloudflare to serve the `site/` folder; there is no server code.
 
 - Every push to `main` deploys to www.digove.com
-- Build command: none. Deploy command: `npx wrangler deploy`
+- Build command: none. Deploy command: `npx wrangler deploy`, which first runs `npm run build` (set in `wrangler.jsonc`)
 - Other branches get preview builds
 - `site/_headers` and `site/404.html` are honoured by Workers static assets
 

@@ -23,7 +23,8 @@ def target_exists(page: pathlib.Path, link: str) -> bool:
     target = (base / path.lstrip("/")).resolve()
     if target.is_dir():
         target = target / "index.html"
-    return target.exists()
+    # Cloudflare serves /jobs from jobs.html
+    return target.exists() or (base / (path.strip("/") + ".html")).exists()
 
 
 def main() -> int:

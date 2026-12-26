@@ -144,6 +144,11 @@ img, svg { display: block; }
 
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 
+/* Header link that stays visible on phones (.nav-links hides there) */
+.header-link { padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.header-link:hover, .header-link[aria-current="page"] { background: var(--surface-2); }
+@media (max-width: 380px) { .header-link { padding: 10px 6px; margin-left: -20px; } }
+
 /* ---------- Buttons ---------- */
 .btn {
     display: inline-flex;
