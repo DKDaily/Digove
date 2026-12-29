@@ -62,10 +62,53 @@
 .job h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin: 10px 0 8px; }
 .job-sub { font-size: 1.1rem; color: #cbd5e1; margin: 0 0 20px; }
 .btn-apply { width: 100%; min-height: 58px; font-size: 1.1rem; white-space: normal; }
+.btn-video { width: 100%; min-height: 52px; margin-top: 12px; white-space: normal; border-color: rgba(96, 165, 250, 0.5); }
+.btn-video svg { width: 22px; height: 22px; color: var(--accent-light); }
 .closed-note { margin: 0; padding: 16px; border-radius: var(--radius-sm); text-align: center; font-weight: 700; font-size: 1.1rem; color: #fca5a5; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); }
 .job-share { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .job-share .btn { flex: 1 1 auto; min-height: 48px; padding: 10px 12px; }
 .job .disclaimer { margin: 14px 0 22px; text-align: center; }
+
+/* Video pop-up: always 9:16, sized so the whole video and the X fit on the screen */
+.video-dialog {
+    --video-h: min(100vh - 88px, (100vw - 32px) * 16 / 9, 800px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    background: none;
+}
+@supports (height: 100dvh) {
+    .video-dialog { --video-h: min(100dvh - 88px, (100vw - 32px) * 16 / 9, 800px); }
+}
+.video-dialog::backdrop { background: rgba(3, 6, 12, 0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.video-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 8px auto;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-2);
+    color: var(--text);
+    cursor: pointer;
+}
+.video-close:hover { border-color: var(--accent-light); }
+.video-close svg { width: 22px; height: 22px; }
+.video-frame {
+    height: var(--video-h);
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--border-strong), var(--shadow);
+}
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+html:has(.video-dialog[open]) { overflow: hidden; }
 
 .job-facts { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .job-facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 4px 16px; padding: 14px 18px; border-top: 1px solid var(--border); }
