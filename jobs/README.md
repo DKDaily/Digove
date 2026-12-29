@@ -26,6 +26,7 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
     "dateAdded": "",
     "status": "Open",
     "officialLink": "https://",
+    "youtubeId": "",
     "instagramLink": "",
     "youtubeLink": ""
   },
@@ -40,9 +41,10 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
 - **`lastDate`** and **`dateAdded`** are shown exactly as you type them, such as `"15 January 2027"`.
 - Jobs are listed by number, highest first.
 
-## Add the video links later
+## Add the videos later
 
-Put the links in `instagramLink` and `youtubeLink` and commit. Buttons for them then appear on the job page.
+- **`youtubeId`** adds the "Play to watch the full job description" button near the top. It plays the video in a pop-up on the page. Put in only the ID: for `https://www.youtube.com/shorts/wBjkwG9Ix2o`, that is `wBjkwG9Ix2o`. The pop-up is vertical, so use Shorts.
+- **`instagramLink`** and **`youtubeLink`** are full links. They add buttons lower on the page that open Instagram or YouTube. With a `youtubeId`, you can leave `youtubeLink` empty.
 
 ## Close a job
 

@@ -1,4 +1,4 @@
-// Jobs section: search and filters on /jobs, and Copy link on job pages.
+// Jobs section: search and filters on /jobs; Copy link and the video pop-up on job pages.
 // Nothing typed here leaves the browser.
 (() => {
     const form = document.getElementById('jobFilters');
@@ -62,5 +62,42 @@
             clearTimeout(timer);
             timer = setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
         });
+    }
+
+    // The YouTube player is added on click and removed on close, so the page loads
+    // nothing from YouTube until then and the video always stops. Browsers without
+    // <dialog> follow the link to YouTube instead.
+    const videoButton = document.querySelector('[data-video]');
+    const dialog = document.getElementById('videoDialog');
+    if (videoButton && dialog?.showModal) {
+        const frame = dialog.querySelector('.video-frame');
+        videoButton.setAttribute('role', 'button');
+        videoButton.addEventListener('keydown', (e) => {
+            if (e.key !== ' ') return;
+            e.preventDefault();
+            videoButton.click();
+        });
+        videoButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            const player = document.createElement('iframe');
+            player.src = `https://www.youtube.com/embed/${videoButton.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+            player.title = 'Job description video';
+            player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+            player.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer
+            frame.replaceChildren(player);
+            dialog.showModal();
+        });
+        dialog.querySelector('.video-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close(); // outside the video
+        });
+        dialog.addEventListener('close', () => frame.replaceChildren()); // also runs on Esc
+        // A mouse click on the video moves focus into YouTube, which then gets the Esc key.
+        // Take focus back so Esc still closes the pop-up. Keyboard users who tab in are left alone.
+        window.addEventListener('blur', () => setTimeout(() => {
+            if (dialog.open && document.activeElement?.tagName === 'IFRAME' && frame.matches(':hover') && matchMedia('(hover: hover)').matches) {
+                dialog.querySelector('.video-close').focus({ focusVisible: false });
+            }
+        }));
     }
 })();
