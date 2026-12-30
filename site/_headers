@@ -5,5 +5,7 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
-/assets/*
+# Images only. CSS and JS keep Cloudflare's default (check for a new version on every
+# visit), so an updated page is never shown with old styles or scripts.
+/assets/img/*
   Cache-Control: public, max-age=3600

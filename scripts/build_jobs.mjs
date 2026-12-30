@@ -1,6 +1,7 @@
 // Builds the Jobs section from jobs/jobs.json: the list (/jobs), one page per
 // job (/jobs/<slug>) and a link preview image per job. wrangler runs this
 // before every deploy (see "build" in wrangler.jsonc). Output is not committed.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -79,7 +80,7 @@ function fail(problems) {
 // ---------- HTML ----------
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const icon = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const icon = (body) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const ICONS = {
     arrow: icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
     back: icon('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>'),
@@ -98,6 +99,10 @@ const ICONS = {
 // The footer is copied from the home page, so there is only one to maintain.
 const FOOTER = readFileSync(join(SITE, 'index.html'), 'utf8').match(/<footer class="site-footer[\s\S]*?<\/footer>/)?.[0];
 if (!FOOTER) throw new Error('No <footer class="site-footer"> found in site/index.html');
+
+// Adds ?v=<content hash>, so a changed CSS or JS file gets a new address and a
+// browser can never pair a new page with an old saved copy.
+const asset = (path) => `${path}?v=${createHash('sha256').update(readFileSync(join(SITE, path))).digest('hex').slice(0, 10)}`;
 
 const isOpen = (job) => job.status === 'Open';
 // Without a logo file, the card shows the company's first letter
@@ -135,8 +140,8 @@ function page({ title, description, path, image, imageAlt, main }) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="/assets/css/home.css">
-    <link rel="stylesheet" href="/assets/css/jobs.css">
+    <link rel="stylesheet" href="${asset('/assets/css/home.css')}">
+    <link rel="stylesheet" href="${asset('/assets/css/jobs.css')}">
 </head>
 <body>
     <header class="site-header">
@@ -156,8 +161,8 @@ ${main}
     </main>
 
     ${FOOTER}
-    <script src="/assets/js/footer.js" defer></script>
-    <script src="/assets/js/jobs.js" defer></script>
+    <script src="${asset('/assets/js/footer.js')}" defer></script>
+    <script src="${asset('/assets/js/jobs.js')}" defer></script>
 </body>
 </html>
 `;
