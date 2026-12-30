@@ -1,5 +1,39 @@
 [
   {
+    "number": "02",
+    "slug": "02-amazon-ml-data-operations-work-from-home",
+    "role": "Associate, ML Data Operations",
+    "company": "Amazon",
+    "city": ["Work from home", "Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Kochi", "Delhi", "Andhra Pradesh"],
+    "location": "Work from home, India (Hyderabad, Bengaluru, Chennai, Mumbai, Kochi, Delhi, Andhra Pradesh)",
+    "workMode": "",
+    "experience": "0 to 2 years, freshers can apply",
+    "level": ["Freshers", "Experienced"],
+    "degree": "Bachelor's degree in any subject",
+    "type": "Full-time hours, contract role that may become full-time employment",
+    "about": "Label images, videos and text to train the AI behind Amazon's robots. No coding needed.",
+    "requirements": [
+      "Fluent English",
+      "Strong attention to detail",
+      "Internet of 20 Mbps or more, and a dedicated workspace at home"
+    ],
+    "goodToKnow": [
+      "9-hour rotating shifts, including nights and weekends",
+      "5 days a week, with 2 days off in a row",
+      "Night shift allowance",
+      "One week of training"
+    ],
+    "skills": [],
+    "pay": "",
+    "lastDate": "",
+    "dateAdded": "",
+    "status": "Open",
+    "officialLink": "https://www.amazon.jobs/en/jobs/10611291/associate-ml-data-operations-go-ai-operations",
+    "youtubeId": "srBPfl8CKvU",
+    "instagramLink": "",
+    "youtubeLink": ""
+  },
+  {
     "number": "01",
     "slug": "01-mcdonalds-security-analyst-hyderabad",
     "role": "Security Analyst, Incident Response (GSOC)",

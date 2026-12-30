@@ -9,11 +9,10 @@ import { Resvg } from '@resvg/resvg-js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
 const ORIGIN = 'https://www.digove.com';
-const DISCLAIMER = 'Independent job post. Not affiliated with the company. Never pay to apply.';
 
 const REQUIRED = ['number', 'slug', 'role', 'company', 'city', 'level', 'status', 'officialLink'];
-const OPTIONAL = ['workMode', 'experience', 'degree', 'skills', 'pay', 'lastDate', 'dateAdded', 'youtubeId', 'instagramLink', 'youtubeLink'];
-const LISTS = ['city', 'level', 'skills'];
+const OPTIONAL = ['location', 'workMode', 'experience', 'degree', 'type', 'about', 'requirements', 'goodToKnow', 'skills', 'pay', 'lastDate', 'dateAdded', 'youtubeId', 'instagramLink', 'youtubeLink'];
+const LISTS = ['city', 'level', 'skills', 'requirements', 'goodToKnow'];
 const LINKS = ['officialLink', 'instagramLink', 'youtubeLink'];
 const LEVELS = ['Freshers', 'Experienced'];
 
@@ -98,6 +97,9 @@ if (!FOOTER) throw new Error('No <footer class="site-footer"> found in site/inde
 
 const isOpen = (job) => job.status === 'Open';
 const shortExperience = (job) => job.experience.split(',')[0].trim();
+const fullLocation = (job) => job.location || job.city.join(', ');
+// Cards, titles and preview images leave out a list in brackets: "Work from home, India (Hyderabad, ...)"
+const shortLocation = (job) => fullLocation(job).split(' (')[0];
 const statusBadge = (job) => `<span class="badge ${isOpen(job) ? 'badge-live' : 'badge-closed'}">${job.status}</span>`;
 
 function page({ title, description, path, image, imageAlt, main }) {
@@ -154,14 +156,14 @@ ${main}
 }
 
 function jobCard(job) {
-    const search = [`job ${job.number}`, job.role, job.company, ...job.city, job.workMode, ...job.level, ...job.skills].join(' ').toLowerCase();
+    const search = [`job ${job.number}`, job.role, job.company, job.location, ...job.city, job.workMode, job.type, ...job.level, ...job.skills].join(' ').toLowerCase();
     return `                <li data-number="${Number(job.number)}" data-city="${esc(job.city.join('|'))}" data-level="${esc(job.level.join('|'))}" data-search="${esc(search)}">
                     <a class="card job-card" href="/jobs/${job.slug}">
                         <span class="card-top"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</span>
                         <h2>${esc(job.role)}</h2>
                         <span class="job-company">${esc(job.company)}</span>
                         <span class="job-meta">
-                            <span>${ICONS.pin}${esc(job.city.join(', '))}</span>
+                            <span>${ICONS.pin}${esc(shortLocation(job))}</span>
                             <span>${ICONS.work}${esc(shortExperience(job) || job.level.join(', '))}</span>
                         </span>
                         <span class="card-cta">View job ${ICONS.arrow}</span>
@@ -204,7 +206,7 @@ ${jobs.map(jobCard).join('\n')}
                 <p>No jobs match. Try another word or clear the filters.</p>
                 <button class="btn btn-ghost" type="button" id="jobClear">Clear filters</button>
             </div>
-            <p class="disclaimer">${DISCLAIMER.replace('Independent job post.', 'Independent job posts.').replace('the company', 'the companies')}</p>`;
+            <p class="disclaimer">Independent job posts. Not affiliated with the companies. Never pay to apply.</p>`;
     return page({
         title: 'Jobs',
         description: 'Jobs from the Digove videos, each with a link to apply on the official company site. Free, no sign-up.',
@@ -215,10 +217,11 @@ ${jobs.map(jobCard).join('\n')}
     });
 }
 
+const bullets = (items) => items.length && `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+
 function jobPage(job) {
-    const city = job.city.join(', ');
     const path = `/jobs/${job.slug}`;
-    const headline = `${job.role} at ${job.company}, ${city}`;
+    const headline = `${job.role} at ${job.company}, ${shortLocation(job)}`;
     const title = isOpen(job) ? headline : `Closed: ${headline}`;
     const description = isOpen(job)
         ? `Job ${job.number}. ${job.experience ? `Experience: ${job.experience}.` : `For: ${job.level.join(', ')}.`} See the details and apply on the official site.`
@@ -226,23 +229,29 @@ function jobPage(job) {
     const facts = [
         ['Role', job.role],
         ['Company', job.company],
-        ['Location', city],
+        ['Location', fullLocation(job)],
         ['Work mode', job.workMode],
         ['Experience', job.experience],
         ['Level', job.level.join(', ')],
-        ['Degree', job.degree],
+        ['Education', job.degree],
+        ['Type', job.type],
         ['Pay', job.pay],
         ['Last date', job.lastDate],
         ['Date added', job.dateAdded],
     ].filter(([, value]) => value);
     const videos = [['Instagram', job.instagramLink], ['YouTube', job.youtubeLink]].filter(([, link]) => link);
+    const sections = [
+        ['About the role', job.about && `<p>${esc(job.about)}</p>`],
+        ['What you need', bullets(job.requirements)],
+        ['Good to know', bullets(job.goodToKnow)],
+    ].filter(([, body]) => body);
     const share = `https://wa.me/?text=${encodeURIComponent(`${title}\n${ORIGIN}${path}`)}`;
 
     const main = `            <article class="job">
                 <a class="back-link" href="/jobs">${ICONS.back}All jobs</a>
                 <div class="job-top"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</div>
                 <h1>${esc(job.role)}</h1>
-                <p class="job-sub">${esc(job.company)} · ${esc(city)}</p>
+                <p class="job-sub">${esc(job.company)} · ${esc(shortLocation(job))}</p>
 
 ${isOpen(job)
         ? `                <a class="btn btn-primary btn-apply" href="${esc(job.officialLink)}" target="_blank" rel="noopener noreferrer">Apply on the official site ${ICONS.external}</a>`
@@ -252,15 +261,16 @@ ${job.youtubeId ? `                <a class="btn btn-ghost btn-video" href="http
                     <a class="btn btn-ghost" href="${esc(share)}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}Share on WhatsApp</a>
                     <button class="btn btn-ghost" type="button" data-copy="${ORIGIN}${path}">${ICONS.copy}<span aria-live="polite">Copy link</span></button>
                 </div>
-                <p class="disclaimer">${DISCLAIMER}</p>
 
                 <dl class="job-facts">
 ${facts.map(([label, value]) => `                    <div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('\n')}
 ${job.skills.length ? `                    <div><dt>Key skills</dt><dd><ul class="chips">${job.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></dd></div>` : ''}
                 </dl>
+${sections.map(([heading, body]) => `                <section class="job-section"><h2>${heading}</h2>${body}</section>`).join('\n')}
 ${videos.length ? `                <div class="job-share">
 ${videos.map(([name, link]) => `                    <a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${ICONS.play}${name} video</a>`).join('\n')}
                 </div>` : ''}
+                <p class="disclaimer">Independent job post. Not affiliated with ${esc(job.company)}. Never pay to apply.</p>
             </article>
 ${job.youtubeId ? `            <dialog class="video-dialog" id="videoDialog" aria-label="Job description video">
                 <button class="video-close" type="button" aria-label="Close video">${ICONS.close}</button>
@@ -345,7 +355,7 @@ for (const job of jobs) {
     writeFileSync(join(IMAGES, `${job.slug}.png`), previewImage({
         tag: isOpen(job) ? `Job ${job.number}` : `Job ${job.number} · Closed`,
         title: job.role,
-        subtitle: `${job.company} · ${job.city.join(', ')}`,
+        subtitle: `${job.company} · ${shortLocation(job)}`,
         note: shortExperience(job) || job.level.join(', '),
     }));
 }

@@ -11,15 +11,20 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
 
 ```json
   {
-    "number": "02",
-    "slug": "02-company-role-city",
+    "number": "03",
+    "slug": "03-company-role-city",
     "role": "",
     "company": "",
     "city": "",
+    "location": "",
     "workMode": "",
     "experience": "",
     "level": "Freshers",
     "degree": "",
+    "type": "",
+    "about": "",
+    "requirements": [],
+    "goodToKnow": [],
     "skills": ["Skill one", "Skill two"],
     "pay": "",
     "lastDate": "",
@@ -34,9 +39,11 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
 
 - **Leave a field as `""` when the posting doesn't state it.** The page hides it. For no skills, use `[]`.
 - **Required:** `number`, `slug`, `role`, `company`, `city`, `level`, `status`, `officialLink`.
-- **`slug`** is the page address: `/jobs/02-company-role-city`. Use only small letters, numbers and hyphens. Don't change it after you share the link.
+- **`slug`** is the page address: `/jobs/03-company-role-city`. Use only small letters, numbers and hyphens. Don't change it after you share the link.
 - **`level`** is `"Freshers"` or `"Experienced"`. If a job suits both, use `["Freshers", "Experienced"]`.
-- **`city`** can also be a list: `["Hyderabad", "Pune"]`.
+- **`city`** feeds the city filter. It can also be a list: `["Hyderabad", "Pune"]`.
+- **`location`** is only needed when the page should say more than the city, such as `"Work from home, India (Hyderabad, Pune)"`. The job card leaves out the part in brackets.
+- **`about`** is a short text. **`requirements`** ("What you need") and **`goodToKnow`** are lists, one item per bullet: `["Fluent English", "Own laptop"]`.
 - **`experience`:** the job card shows the part before the first comma; the job page shows all of it.
 - **`lastDate`** and **`dateAdded`** are shown exactly as you type them, such as `"15 January 2027"`.
 - Jobs are listed by number, highest first.
