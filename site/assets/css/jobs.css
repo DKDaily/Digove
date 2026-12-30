@@ -67,7 +67,7 @@
 .closed-note { margin: 0; padding: 16px; border-radius: var(--radius-sm); text-align: center; font-weight: 700; font-size: 1.1rem; color: #fca5a5; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); }
 .job-share { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .job-share .btn { flex: 1 1 auto; min-height: 48px; padding: 10px 12px; }
-.job .disclaimer { margin: 14px 0 22px; text-align: center; }
+.job .disclaimer { margin: 24px 0 0; text-align: center; }
 
 /* Video pop-up: always 9:16, sized so the whole video and the X fit on the screen */
 .video-dialog {
@@ -110,12 +110,18 @@
 .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 html:has(.video-dialog[open]) { overflow: hidden; }
 
-.job-facts { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.job-facts { margin: 22px 0 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .job-facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 4px 16px; padding: 14px 18px; border-top: 1px solid var(--border); }
 .job-facts > div:first-child { border-top: 0; }
 .job-facts dt { color: var(--text-muted); font-size: 0.92rem; }
 .job-facts dd { margin: 0; line-height: 1.55; }
 .job-facts .chips { margin: 0; }
+
+.job-section { margin-top: 26px; line-height: 1.6; }
+.job-section h2 { font-size: 1.2rem; letter-spacing: -0.015em; margin: 0 0 8px; }
+.job-section p, .job-section ul { margin: 0; color: #cbd5e1; }
+.job-section ul { display: grid; gap: 6px; padding-left: 20px; }
+.job-section li::marker { color: var(--accent-light); }
 
 @media (max-width: 760px) {
     .jobs-main { padding: 20px 0 16px; }
