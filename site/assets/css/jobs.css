@@ -72,15 +72,17 @@
 .back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
 .back-link:hover { color: var(--text); }
 .back-link svg { width: 18px; height: 18px; }
-.job-top { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-.job h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin: 10px 0 8px; }
-.job-sub { font-size: 1.1rem; color: #cbd5e1; margin: 0 0 20px; }
-.btn-apply { width: 100%; min-height: 58px; font-size: 1.1rem; white-space: normal; }
-.btn-video { width: 100%; min-height: 52px; margin-top: 12px; white-space: normal; border-color: rgba(96, 165, 250, 0.5); }
-.btn-video svg { width: 22px; height: 22px; color: var(--accent-light); }
-.closed-note { margin: 0; padding: 16px; border-radius: var(--radius-sm); text-align: center; font-weight: 700; font-size: 1.1rem; color: #fca5a5; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); }
-.job-share { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-.job-share .btn { flex: 1 1 auto; min-height: 48px; padding: 10px 12px; }
+.job-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.job h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; margin: 6px 0 4px; }
+.job-sub { font-size: 1rem; color: #cbd5e1; margin: 0 0 14px; }
+/* Every button has the same height, corners and text size; only Apply is filled */
+.job-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.job-actions .btn, .closed-note { min-height: 46px; padding: 8px 10px; border-radius: var(--radius-sm); font-size: 0.92rem; font-weight: 600; line-height: 1.25; }
+.job-actions .btn svg { width: 18px; height: 18px; }
+.job-actions > :only-child, .no-video .btn-apply, .no-video .closed-note { grid-column: 1 / -1; }
+.btn-video svg { color: var(--accent-light); }
+.closed-note { display: grid; place-items: center; margin: 0; color: #fca5a5; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); }
+.job-facts + .job-actions, .job-section + .job-actions { margin-top: 22px; }
 .job .disclaimer { margin: 24px 0 0; text-align: center; }
 
 /* Video pop-up: always 9:16, sized so the whole video and the X fit on the screen */
@@ -124,7 +126,7 @@
 .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 html:has(.video-dialog[open]) { overflow: hidden; }
 
-.job-facts { margin: 22px 0 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.job-facts { margin: 16px 0 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .job-facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 4px 16px; padding: 14px 18px; border-top: 1px solid var(--border); }
 .job-facts > div:first-child { border-top: 0; }
 .job-facts dt { color: var(--text-muted); font-size: 0.92rem; }
@@ -145,7 +147,21 @@ html:has(.video-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 760px) {
+    .btn-apply, .btn-video, .closed-note { grid-column: 1 / -1; }
     .jobs-main { padding: 20px 0 16px; }
     .job-filters { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
     .job-facts > div { grid-template-columns: 1fr; padding: 12px 16px; }
+}
+
+/* Narrow phones: smaller text so "Share on WhatsApp" fits in half the width */
+@media (max-width: 430px) {
+    .job-actions .btn { gap: 6px; padding: 8px 4px; font-size: 0.86rem; }
+    .job-actions .btn svg { width: 17px; height: 17px; }
+}
+@media (max-width: 375px) {
+    .job-actions .btn { gap: 5px; font-size: 0.78rem; }
+    .job-actions .btn svg { width: 15px; height: 15px; }
+}
+@media (max-width: 345px) {
+    .job-actions { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }

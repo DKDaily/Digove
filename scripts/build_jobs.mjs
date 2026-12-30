@@ -268,17 +268,19 @@ function jobPage(job) {
     const share = `https://wa.me/?text=${encodeURIComponent(`${title}\n${ORIGIN}${path}`)}`;
 
     const main = `            <article class="job">
-                <a class="back-link" href="/jobs">${ICONS.back}All jobs</a>
-                <div class="job-top"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</div>
+                <div class="job-top">
+                    <a class="back-link" href="/jobs">${ICONS.back}All jobs</a>
+                    <span class="job-tag"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</span>
+                </div>
                 <h1>${esc(job.role)}</h1>
                 <p class="job-sub">${esc(job.company)} · ${esc(shortLocation(job))}</p>
 
+                <div class="job-actions${job.youtubeId ? '' : ' no-video'}">
 ${isOpen(job)
-        ? `                <a class="btn btn-primary btn-apply" href="${esc(job.officialLink)}" target="_blank" rel="noopener noreferrer">Apply on the official site ${ICONS.external}</a>`
-        : '                <p class="closed-note">This job is closed</p>'}
-${job.youtubeId ? `                <a class="btn btn-ghost btn-video" href="https://www.youtube.com/shorts/${job.youtubeId}" target="_blank" rel="noopener noreferrer" data-video="${job.youtubeId}">${ICONS.play}Play to watch the full job description</a>
-` : ''}                <div class="job-share">
-                    <a class="btn btn-ghost" href="${esc(share)}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}Share on WhatsApp</a>
+        ? `                    <a class="btn btn-primary btn-apply" href="${esc(job.officialLink)}" target="_blank" rel="noopener noreferrer">Apply on the official site ${ICONS.external}</a>`
+        : '                    <p class="closed-note">This job is closed</p>'}
+${job.youtubeId ? `                    <a class="btn btn-ghost btn-video" href="https://www.youtube.com/shorts/${job.youtubeId}" target="_blank" rel="noopener noreferrer" data-video="${job.youtubeId}">${ICONS.play}Play to watch the full job description</a>
+` : ''}                    <a class="btn btn-ghost" href="${esc(share)}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}Share on WhatsApp</a>
                     <button class="btn btn-ghost" type="button" data-copy="${ORIGIN}${path}">${ICONS.copy}<span aria-live="polite">Copy link</span></button>
                 </div>
 
@@ -287,7 +289,7 @@ ${facts.map(([label, value]) => `                    <div><dt>${label}</dt><dd>$
 ${job.skills.length ? `                    <div><dt>Key skills</dt><dd><ul class="chips">${job.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></dd></div>` : ''}
                 </dl>
 ${sections.map(([heading, body]) => `                <section class="job-section"><h2>${heading}</h2>${body}</section>`).join('\n')}
-${videos.length ? `                <div class="job-share">
+${videos.length ? `                <div class="job-actions">
 ${videos.map(([name, link]) => `                    <a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${ICONS.play}${name} video</a>`).join('\n')}
                 </div>` : ''}
                 <p class="disclaimer">Independent job post. Not affiliated with ${esc(job.company)}. Never pay to apply.</p>
