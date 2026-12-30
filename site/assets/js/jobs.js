@@ -35,8 +35,23 @@
             form.reset();
             apply();
         });
+        // Grid or list: remembered on this device only
+        const views = document.getElementById('jobView');
+        const list = document.getElementById('jobList');
+        const showView = () => list.classList.toggle('is-list', views.querySelector('[value="list"]').checked);
+        try {
+            const saved = localStorage.getItem('jobView');
+            if (saved === 'list' || saved === 'grid') views.querySelector(`[value="${saved}"]`).checked = true;
+        } catch { /* storage can be blocked; the grid still works */ }
+        views.addEventListener('change', (e) => {
+            showView();
+            try { localStorage.setItem('jobView', e.target.value); } catch { /* same */ }
+        });
+        views.hidden = false;
+        showView();
+
         apply(); // the browser may restore earlier choices on Back
-        window.addEventListener('pageshow', apply);
+        window.addEventListener('pageshow', () => { apply(); showView(); });
     }
 
     const copyButton = document.querySelector('[data-copy]');

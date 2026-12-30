@@ -1,17 +1,18 @@
 // Builds the Jobs section from jobs/jobs.json: the list (/jobs), one page per
 // job (/jobs/<slug>) and a link preview image per job. wrangler runs this
 // before every deploy (see "build" in wrangler.jsonc). Output is not committed.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
+const LOGOS = join(SITE, 'assets/img/logos');
 const ORIGIN = 'https://www.digove.com';
 
 const REQUIRED = ['number', 'slug', 'role', 'company', 'city', 'level', 'status', 'officialLink'];
-const OPTIONAL = ['location', 'workMode', 'experience', 'degree', 'type', 'about', 'requirements', 'goodToKnow', 'skills', 'pay', 'lastDate', 'dateAdded', 'youtubeId', 'instagramLink', 'youtubeLink'];
+const OPTIONAL = ['logo', 'location', 'workMode', 'experience', 'degree', 'type', 'about', 'requirements', 'goodToKnow', 'skills', 'pay', 'lastDate', 'dateAdded', 'youtubeId', 'instagramLink', 'youtubeLink'];
 const LISTS = ['city', 'level', 'skills', 'requirements', 'goodToKnow'];
 const LINKS = ['officialLink', 'instagramLink', 'youtubeLink'];
 const LEVELS = ['Freshers', 'Experienced'];
@@ -56,6 +57,7 @@ function loadJobs() {
         if (job.status && !['Open', 'Closed'].includes(job.status)) problem('"status" must be "Open" or "Closed".');
         if (job.level.some((l) => !LEVELS.includes(l))) problem('"level" must be "Freshers" or "Experienced".');
         if (job.youtubeId && !/^[\w-]{11}$/.test(job.youtubeId)) problem('"youtubeId" must be only the 11-character ID, such as "wBjkwG9Ix2o", not the full link.');
+        if (job.logo && !(/^[\w-]+\.(svg|png|webp|jpg)$/.test(job.logo) && existsSync(join(LOGOS, job.logo)))) problem(`"logo" ${job.logo} is not a file in site/assets/img/logos/.`);
         for (const key of LINKS) {
             if (job[key] && !(/^https:\/\//.test(job[key]) && URL.canParse(job[key]))) problem(`"${key}" must be a full link that starts with https://`);
         }
@@ -85,6 +87,8 @@ const ICONS = {
     pin: icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'),
     work: icon('<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'),
     search: icon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+    grid: icon('<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'),
+    list: icon('<path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/>'),
     copy: icon('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>'),
     play: icon('<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>'),
     close: icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
@@ -96,6 +100,10 @@ const FOOTER = readFileSync(join(SITE, 'index.html'), 'utf8').match(/<footer cla
 if (!FOOTER) throw new Error('No <footer class="site-footer"> found in site/index.html');
 
 const isOpen = (job) => job.status === 'Open';
+// Without a logo file, the card shows the company's first letter
+const companyLogo = (job) => (job.logo
+    ? `<img class="job-logo" src="/assets/img/logos/${job.logo}" alt="" width="48" height="48">`
+    : `<span class="job-logo" aria-hidden="true">${esc([...job.company][0])}</span>`);
 const shortExperience = (job) => job.experience.split(',')[0].trim();
 const fullLocation = (job) => job.location || job.city.join(', ');
 // Cards, titles and preview images leave out a list in brackets: "Work from home, India (Hyderabad, ...)"
@@ -159,7 +167,7 @@ function jobCard(job) {
     const search = [`job ${job.number}`, job.role, job.company, job.location, ...job.city, job.workMode, job.type, ...job.level, ...job.skills].join(' ').toLowerCase();
     return `                <li data-number="${Number(job.number)}" data-city="${esc(job.city.join('|'))}" data-level="${esc(job.level.join('|'))}" data-search="${esc(search)}">
                     <a class="card job-card" href="/jobs/${job.slug}">
-                        <span class="card-top"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</span>
+                        <span class="card-top"><span class="job-tag"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</span>${companyLogo(job)}</span>
                         <h2>${esc(job.role)}</h2>
                         <span class="job-company">${esc(job.company)}</span>
                         <span class="job-meta">
@@ -198,7 +206,14 @@ ${LEVELS.map((l) => `                    <label><input type="radio" name="level"
                 </fieldset>
             </form>
 
-            <p class="job-count" id="jobCount" role="status">${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}</p>
+            <div class="job-bar">
+                <p class="job-count" id="jobCount" role="status">${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}</p>
+                <fieldset class="job-levels job-view" id="jobView" hidden>
+                    <legend class="sr-only">View</legend>
+                    <label><input type="radio" name="view" value="grid" checked><span>${ICONS.grid}Grid</span></label>
+                    <label><input type="radio" name="view" value="list"><span>${ICONS.list}List</span></label>
+                </fieldset>
+            </div>
             <ul class="job-list" id="jobList">
 ${jobs.map(jobCard).join('\n')}
             </ul>

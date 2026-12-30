@@ -15,6 +15,7 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
     "slug": "03-company-role-city",
     "role": "",
     "company": "",
+    "logo": "",
     "city": "",
     "location": "",
     "workMode": "",
@@ -41,6 +42,7 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
 - **Required:** `number`, `slug`, `role`, `company`, `city`, `level`, `status`, `officialLink`.
 - **`slug`** is the page address: `/jobs/03-company-role-city`. Use only small letters, numbers and hyphens. Don't change it after you share the link.
 - **`level`** is `"Freshers"` or `"Experienced"`. If a job suits both, use `["Freshers", "Experienced"]`.
+- **`logo`** is the file name of the company logo, such as `"amazon.svg"`. First upload a square SVG or PNG to [`site/assets/img/logos/`](../site/assets/img/logos). If you leave it as `""`, the card shows the company's first letter.
 - **`city`** feeds the city filter. It can also be a list: `["Hyderabad", "Pune"]`.
 - **`location`** is only needed when the page should say more than the city, such as `"Work from home, India (Hyderabad, Pune)"`. The job card leaves out the part in brackets.
 - **`about`** is a short text. **`requirements`** ("What you need") and **`goodToKnow`** are lists, one item per bullet: `["Fluent English", "Own laptop"]`.
