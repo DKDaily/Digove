@@ -55,9 +55,18 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
 - **`youtubeId`** adds the "Play to watch the full job description" button near the top. It plays the video in a pop-up on the page. Put in only the ID: for `https://www.youtube.com/shorts/wBjkwG9Ix2o`, that is `wBjkwG9Ix2o`. The pop-up is vertical, so use Shorts.
 - **`instagramLink`** and **`youtubeLink`** are full links. They add buttons lower on the page that open Instagram or YouTube. With a `youtubeId`, you can leave `youtubeLink` empty.
 
-## Close a job
+## Active and Inactive
 
-Change `"status": "Open"` to `"status": "Closed"` and commit. Don't delete the job. Its page stays, shows "This job is closed", and loses the apply button.
+Every morning (about 6:53 AM India time) a GitHub Action opens each job's `officialLink`:
+
+- The job is still listed: it shows **Active**.
+- The page is gone, says the job is closed, or now leads somewhere else: it shows **Inactive**. The page stays, says "This job is no longer active", and loses the apply button.
+- The page can't be read (blocked or down): nothing changes. After 3 days of this, GitHub emails you to check it by hand.
+
+If a job comes back, it turns Active again by itself. The results are in `link-status.json`; don't edit that file.
+To check right now: on GitHub, open **Actions**, then **Check jobs are still active**, then **Run workflow**.
+
+To close a job yourself, change `"status": "Open"` to `"status": "Closed"` and commit. It then always shows Inactive. Don't delete the job.
 
 ## If you make a mistake
 

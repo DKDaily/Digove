@@ -104,7 +104,14 @@ if (!FOOTER) throw new Error('No <footer class="site-footer"> found in site/inde
 // browser can never pair a new page with an old saved copy.
 const asset = (path) => `${path}?v=${createHash('sha256').update(readFileSync(join(SITE, path))).digest('hex').slice(0, 10)}`;
 
-const isOpen = (job) => job.status === 'Open';
+// Active unless closed by hand in jobs.json, or the daily check (scripts/check_jobs.mjs)
+// found that this official link no longer lists the job.
+const STATUS_FILE = join(ROOT, 'jobs/link-status.json');
+const linkStatus = existsSync(STATUS_FILE) ? JSON.parse(readFileSync(STATUS_FILE, 'utf8')).jobs : {};
+const isActive = (job) => {
+    const checked = linkStatus[job.number];
+    return job.status === 'Open' && !(checked?.link === job.officialLink && checked.status === 'inactive');
+};
 // Without a logo file, the card shows the company's first letter
 const companyLogo = (job) => (job.logo
     ? `<img class="job-logo" src="/assets/img/logos/${job.logo}" alt="" width="48" height="48">`
@@ -113,7 +120,7 @@ const shortExperience = (job) => job.experience.split(',')[0].trim();
 const fullLocation = (job) => job.location || job.city.join(', ');
 // Cards, titles and preview images leave out a list in brackets: "Work from home, India (Hyderabad, ...)"
 const shortLocation = (job) => fullLocation(job).split(' (')[0];
-const statusBadge = (job) => `<span class="badge ${isOpen(job) ? 'badge-live' : 'badge-closed'}">${job.status}</span>`;
+const statusBadge = (job) => `<span class="badge ${isActive(job) ? 'badge-live' : 'badge-closed'}">${isActive(job) ? 'Active' : 'Inactive'}</span>`;
 
 function page({ title, description, path, image, imageAlt, main }) {
     return `<!DOCTYPE html>
@@ -171,7 +178,7 @@ ${main}
 function jobCard(job) {
     const search = [`job ${job.number}`, job.role, job.company, job.location, ...job.city, job.workMode, job.type, ...job.level, ...job.skills].join(' ').toLowerCase();
     return `                <li data-number="${Number(job.number)}" data-city="${esc(job.city.join('|'))}" data-level="${esc(job.level.join('|'))}" data-search="${esc(search)}">
-                    <a class="card job-card" href="/jobs/${job.slug}">
+                    <a class="card job-card${isActive(job) ? '' : ' is-inactive'}" href="/jobs/${job.slug}">
                         <span class="card-top"><span class="job-tag"><span class="job-no">Job ${job.number}</span>${statusBadge(job)}</span>${companyLogo(job)}</span>
                         <h2>${esc(job.role)}</h2>
                         <span class="job-company">${esc(job.company)}</span>
@@ -242,10 +249,10 @@ const bullets = (items) => items.length && `<ul>${items.map((s) => `<li>${esc(s)
 function jobPage(job) {
     const path = `/jobs/${job.slug}`;
     const headline = `${job.role} at ${job.company}, ${shortLocation(job)}`;
-    const title = isOpen(job) ? headline : `Closed: ${headline}`;
-    const description = isOpen(job)
+    const title = isActive(job) ? headline : `Inactive: ${headline}`;
+    const description = isActive(job)
         ? `Job ${job.number}. ${job.experience ? `Experience: ${job.experience}.` : `For: ${job.level.join(', ')}.`} See the details and apply on the official site.`
-        : `Job ${job.number} is closed. See other jobs on Digove.`;
+        : `Job ${job.number} is no longer active. See other jobs on Digove.`;
     const facts = [
         ['Role', job.role],
         ['Company', job.company],
@@ -276,9 +283,9 @@ function jobPage(job) {
                 <p class="job-sub">${esc(job.company)} · ${esc(shortLocation(job))}</p>
 
                 <div class="job-actions${job.youtubeId ? '' : ' no-video'}">
-${isOpen(job)
+${isActive(job)
         ? `                    <a class="btn btn-primary btn-apply" href="${esc(job.officialLink)}" target="_blank" rel="noopener noreferrer">Apply on the official site ${ICONS.external}</a>`
-        : '                    <p class="closed-note">This job is closed</p>'}
+        : '                    <p class="closed-note">This job is no longer active</p>'}
 ${job.youtubeId ? `                    <a class="btn btn-ghost btn-video" href="https://www.youtube.com/shorts/${job.youtubeId}" target="_blank" rel="noopener noreferrer" data-video="${job.youtubeId}">${ICONS.play}Play to watch the full job description</a>
 ` : ''}                    <a class="btn btn-ghost" href="${esc(share)}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}Share on WhatsApp</a>
                     <button class="btn btn-ghost" type="button" data-copy="${ORIGIN}${path}">${ICONS.copy}<span aria-live="polite">Copy link</span></button>
@@ -375,7 +382,7 @@ writeFileSync(join(IMAGES, 'all.png'), previewImage({ tag: 'Jobs', title: 'Find 
 for (const job of jobs) {
     writeFileSync(join(PAGES, `${job.slug}.html`), jobPage(job));
     writeFileSync(join(IMAGES, `${job.slug}.png`), previewImage({
-        tag: isOpen(job) ? `Job ${job.number}` : `Job ${job.number} · Closed`,
+        tag: isActive(job) ? `Job ${job.number}` : `Job ${job.number} · Inactive`,
         title: job.role,
         subtitle: `${job.company} · ${shortLocation(job)}`,
         note: shortExperience(job) || job.level.join(', '),

@@ -1,0 +1,46 @@
+name: Check jobs are still active
+
+on:
+  schedule:
+    - cron: "23 1 * * *" # every day, about 6:53 AM India time
+  workflow_dispatch:
+  pull_request: # test run only, saves nothing
+    paths: [scripts/check_jobs.mjs, .github/workflows/check-jobs.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-jobs-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test run
+        if: github.event_name == 'pull_request'
+        run: node scripts/check_jobs.mjs --dry-run
+      - name: Open every official link
+        id: check
+        if: github.event_name != 'pull_request'
+        run: node scripts/check_jobs.mjs
+      - name: Save changed labels (this also updates the live site)
+        if: github.event_name != 'pull_request'
+        run: |
+          git add jobs/link-status.json
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update job active status"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Warn when a job could not be checked for 3 days
+        if: steps.check.outputs.alert == 'true'
+        run: |
+          echo "::error::A job's official page could not be read for 3 days. See the run summary and check it by hand."
+          exit 1
