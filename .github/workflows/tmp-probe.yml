@@ -1,0 +1,17 @@
+name: Temporary probe
+on:
+  pull_request:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          B=https://careers.mcdonalds.com; J=$B/security-analyst-incident-response-gsoc/job/62B25EAEB30698480EE700119F908EC4
+          p(){ curl -sSL -m 20 -A "$1" -D h -o o -w "%{http_code} %{size_download} %{url_effective}\n" "$2" || true; grep -iE '^(server|cf-mitigated|x-.*block)' h; grep -o '<title>[^<]*' o | head -1; }
+          H='DigoveJobCheck/1.0 (+https://www.digove.com/jobs)'
+          echo "- plain"; p "$H" $J
+          echo "- robots"; p "$H" $B/robots.txt; head -30 o
+          echo "- sitemap"; p "$H" $B/sitemap.xml; head -c 600 o; echo; grep -c 62B25EAEB30698480EE700119F908EC4 o
+          echo "- node plain"; node -e 'fetch(process.argv[1],{headers:{"User-Agent":process.argv[2]}}).then(async r=>console.log(r.status,(await r.text()).match(/<title>[^<]*/)))' $J "$H"
