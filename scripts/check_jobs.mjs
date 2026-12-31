@@ -100,6 +100,7 @@ async function main() {
     const old = existsSync(STATUS_FILE) ? JSON.parse(readFileSync(STATUS_FILE, 'utf8')) : { updated: '', jobs: {} };
     const next = {};
     const lines = [];
+    const changes = [];
     let alert = false;
 
     // Jobs closed by hand are always inactive, so there is nothing to check
@@ -115,6 +116,7 @@ async function main() {
             if (daysSince(now.unclearSince) === UNCLEAR_DAYS) alert = true;
         }
         next[job.number] = now;
+        if (now.status !== before.status) changes.push({ job, text: `Job ${job.number} is now ${now.status === ACTIVE ? 'Active' : 'Inactive'}`, reason });
         const label = verdict === UNCLEAR ? `could not tell, stays ${now.status}` : now.status;
         lines.push(`Job ${job.number} (${job.company}): ${label}. ${reason}`);
     }
@@ -124,6 +126,14 @@ async function main() {
     if (dryRun) return;
     if (JSON.stringify(next) !== JSON.stringify(old.jobs) || !(daysSince(old.updated) < REFRESH_DAYS)) {
         writeFileSync(STATUS_FILE, `${JSON.stringify({ updated: today, jobs: next }, null, 2)}\n`);
+    }
+    // The workflow turns these into a GitHub issue, so the owner hears about each change
+    if (changes.length && process.env.GITHUB_OUTPUT) {
+        appendFileSync(process.env.GITHUB_OUTPUT, `title=${changes.map((c) => c.text).join(', ')}\n`);
+        writeFileSync(process.env.ISSUE_FILE, `${changes.map(({ job, text, reason: why }) => `- **${text}:** ${job.role}, ${job.company}. Reason: ${why}. [Check the official page](${job.officialLink})`).join('\n')}
+
+The label on digove.com has already changed. If this is wrong, tell Claude in the Digove project. If it's right, close this issue.
+`);
     }
     if (alert && process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'alert=true\n');
 }

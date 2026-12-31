@@ -63,7 +63,7 @@ Every morning (about 6:53 AM India time) a GitHub Action opens each job's `offic
 - The page is gone, says the job is closed, or now leads somewhere else: it shows **Inactive**. The page stays, says "This job is no longer active", and loses the apply button.
 - The page can't be read (blocked or down): nothing changes. After 3 days of this, GitHub emails you to check it by hand.
 
-If a job comes back, it turns Active again by itself. The results are in `link-status.json`; don't edit that file.
+If a job comes back, it turns Active again by itself. After every change you get a GitHub issue with the reason and the official link, so you can check it. The results are in `link-status.json`; don't edit that file.
 To check right now: on GitHub, open **Actions**, then **Check jobs are still active**, then **Run workflow**.
 
 To close a job yourself, change `"status": "Open"` to `"status": "Closed"` and commit. It then always shows Inactive. Don't delete the job.

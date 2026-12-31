@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: check-jobs-${{ github.ref }}
@@ -29,6 +30,8 @@ jobs:
         id: check
         if: github.event_name != 'pull_request'
         run: node scripts/check_jobs.mjs
+        env:
+          ISSUE_FILE: ${{ runner.temp }}/issue.md
       - name: Save changed labels (this also updates the live site)
         if: github.event_name != 'pull_request'
         run: |
@@ -39,6 +42,12 @@ jobs:
           git commit -m "Update job active status"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Tell the owner about changed labels
+        if: steps.check.outputs.title
+        run: gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.check.outputs.title }}
       - name: Warn when a job could not be checked for 3 days
         if: steps.check.outputs.alert == 'true'
         run: |
