@@ -1,5 +1,38 @@
 [
   {
+    "number": "03",
+    "slug": "03-ntt-data-information-security-analyst-bengaluru",
+    "role": "Associate Information Security Analyst",
+    "company": "NTT DATA",
+    "logo": "",
+    "city": "Bengaluru",
+    "location": "Bengaluru, India (on-site)",
+    "workMode": "",
+    "experience": "Entry-level security experience (number of years not mentioned)",
+    "level": "Experienced",
+    "degree": "Bachelor's degree or equivalent in information security, cybersecurity, computer science or a related field",
+    "type": "Full-time",
+    "about": "Help monitor security alerts, investigate threats, escalate incidents and support vulnerability assessments.",
+    "requirements": [
+      "Basics of networks, firewalls, antivirus and security monitoring tools",
+      "Entry-level experience with penetration testing techniques and vulnerability scanning tools",
+      "Entry-level experience in a global IT organization",
+      "Good communication and analytical skills"
+    ],
+    "goodToHave": ["CompTIA Security+, CISSP or CISM certification"],
+    "goodToKnow": [],
+    "skills": [],
+    "pay": "",
+    "lastDate": "",
+    "dateAdded": "",
+    "status": "Open",
+    "officialLink": "https://nttlimited.wd3.myworkdayjobs.com/ntt_careers/job/Bangalore-India/Associate-Information-Security-Analyst_R-153464",
+    "youtubeId": "Od0ur_kWrn8",
+    "instagramLink": "",
+    "youtubeLink": "",
+    "note": "Independent job post. Not affiliated with NTT DATA. Never pay anyone for this job."
+  },
+  {
     "number": "02",
     "slug": "02-amazon-ml-data-operations-work-from-home",
     "role": "Associate, ML Data Operations",
