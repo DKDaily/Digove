@@ -25,6 +25,7 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
     "type": "",
     "about": "",
     "requirements": [],
+    "goodToHave": [],
     "goodToKnow": [],
     "skills": ["Skill one", "Skill two"],
     "pay": "",
@@ -34,7 +35,8 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
     "officialLink": "https://",
     "youtubeId": "",
     "instagramLink": "",
-    "youtubeLink": ""
+    "youtubeLink": "",
+    "note": ""
   },
 ```
 
@@ -45,9 +47,10 @@ You can edit it on GitHub: open the file, click the pencil icon, make the change
 - **`logo`** is the file name of the company logo, such as `"amazon.svg"`. First upload a square SVG or PNG to [`site/assets/img/logos/`](../site/assets/img/logos). If you leave it as `""`, the card shows the company's first letter.
 - **`city`** feeds the city filter. It can also be a list: `["Hyderabad", "Pune"]`.
 - **`location`** is only needed when the page should say more than the city, such as `"Work from home, India (Hyderabad, Pune)"`. The job card leaves out the part in brackets.
-- **`about`** is a short text. **`requirements`** ("What you need") and **`goodToKnow`** are lists, one item per bullet: `["Fluent English", "Own laptop"]`.
-- **`experience`:** the job card shows the part before the first comma; the job page shows all of it.
+- **`about`** is a short text. **`requirements`** ("What you need"), **`goodToHave`** and **`goodToKnow`** are lists, one item per bullet: `["Fluent English", "Own laptop"]`.
+- **`experience`:** the job card shows the part before the first comma or bracket; the job page shows all of it.
 - **`lastDate`** and **`dateAdded`** are shown exactly as you type them, such as `"15 January 2027"`.
+- **`note`** replaces the standard "Independent job post" line at the bottom of the job page. Leave it as `""` to keep the standard line.
 - Jobs are listed by number, highest first.
 
 ## Add the videos later

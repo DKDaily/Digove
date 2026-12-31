@@ -13,8 +13,8 @@ const LOGOS = join(SITE, 'assets/img/logos');
 const ORIGIN = 'https://www.digove.com';
 
 const REQUIRED = ['number', 'slug', 'role', 'company', 'city', 'level', 'status', 'officialLink'];
-const OPTIONAL = ['logo', 'location', 'workMode', 'experience', 'degree', 'type', 'about', 'requirements', 'goodToKnow', 'skills', 'pay', 'lastDate', 'dateAdded', 'youtubeId', 'instagramLink', 'youtubeLink'];
-const LISTS = ['city', 'level', 'skills', 'requirements', 'goodToKnow'];
+const OPTIONAL = ['logo', 'location', 'workMode', 'experience', 'degree', 'type', 'about', 'requirements', 'goodToHave', 'goodToKnow', 'skills', 'pay', 'lastDate', 'dateAdded', 'youtubeId', 'instagramLink', 'youtubeLink', 'note'];
+const LISTS = ['city', 'level', 'skills', 'requirements', 'goodToHave', 'goodToKnow'];
 const LINKS = ['officialLink', 'instagramLink', 'youtubeLink'];
 const LEVELS = ['Freshers', 'Experienced'];
 
@@ -116,7 +116,7 @@ const isActive = (job) => {
 const companyLogo = (job) => (job.logo
     ? `<img class="job-logo" src="/assets/img/logos/${job.logo}" alt="" width="48" height="48">`
     : `<span class="job-logo" aria-hidden="true">${esc([...job.company][0])}</span>`);
-const shortExperience = (job) => job.experience.split(',')[0].trim();
+const shortExperience = (job) => job.experience.split(/,| \(/)[0].trim();
 const fullLocation = (job) => job.location || job.city.join(', ');
 // Cards, titles and preview images leave out a list in brackets: "Work from home, India (Hyderabad, ...)"
 const shortLocation = (job) => fullLocation(job).split(' (')[0];
@@ -270,6 +270,7 @@ function jobPage(job) {
     const sections = [
         ['About the role', job.about && `<p>${esc(job.about)}</p>`],
         ['What you need', bullets(job.requirements)],
+        ['Good to have', bullets(job.goodToHave)],
         ['Good to know', bullets(job.goodToKnow)],
     ].filter(([, body]) => body);
     const share = `https://wa.me/?text=${encodeURIComponent(`${title}\n${ORIGIN}${path}`)}`;
@@ -299,7 +300,7 @@ ${sections.map(([heading, body]) => `                <section class="job-section
 ${videos.length ? `                <div class="job-actions">
 ${videos.map(([name, link]) => `                    <a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${ICONS.play}${name} video</a>`).join('\n')}
                 </div>` : ''}
-                <p class="disclaimer">Independent job post. Not affiliated with ${esc(job.company)}. Never pay to apply.</p>
+                <p class="disclaimer">${esc(job.note || `Independent job post. Not affiliated with ${job.company}. Never pay to apply.`)}</p>
             </article>
 ${job.youtubeId ? `            <dialog class="video-dialog" id="videoDialog" aria-label="Job description video">
                 <button class="video-close" type="button" aria-label="Close video">${ICONS.close}</button>
